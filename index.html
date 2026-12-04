@@ -321,11 +321,35 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
 REAL FACT MEDIA | Bringing You Closer to the Truth.
 </marquee>
 </div>
-TOP STORIES REAL FACT MEDIA 
-
-<div class="top-stories-content"> <div class="featured-story"> <div class="featured-image"> <span>TOP STORY</span> </div> <div class="featured-text"> <small>EDITOR'S PICK</small> <h2>Stories That Matter. Facts That Count.</h2> <p>Stay informed with credible reporting, breaking developments and important stories from Nigeria and around the world.</p> <a href="#latest-news">EXPLORE LATEST NEWS</a> </div> </div> <div class="side-stories"> <div class="side-story"> <span>POLITICS</span> <h3>Latest Political Developments in Nigeria</h3> <a href="#politics">Explore Politics</a> </div> <div class="side-story"> <span>BUSINESS</span> <h3>Business and Economic Updates</h3> <a href="#business">Explore Business</a> </div> </div> </div> 
-<div class="container">
-
+<section class="top-stories">
+    <div class="top-stories-heading">
+        <h2>TOP STORIES</h2>
+        <span>REAL FACT MEDIA</span>
+    </div>
+<div class="top-stories-content">
+    <div class="featured-story">
+        <div class="featured-image">
+            <span>TOP STORY</span>
+        </div>
+        <div class="featured-text">
+            <small>EDITOR'S PICK</small>
+            <h2 id="featured-title">Latest News from Nigeria</h2>
+            <p id="featured-summary">Stay informed with credible reporting and important stories.</p>
+            <a id="featured-link" href="#latest-news">READ TOP STORY</a>
+        </div>
+    </div>
+    <div class="side-stories">
+        <div class="side-story">
+            <span>POLITICS</span>
+            <h3>More stories coming soon</h3>
+        </div>
+        <div class="side-story">
+            <span>BUSINESS</span>
+            <h3>More stories coming soon</h3>
+        </div>
+    </div>
+</div>
+</section>
 <section class="hero">
 <h2>Welcome to Real Fact Media</h2>
 <p>Your trusted source for credible news, investigative journalism and public affairs.</p>
@@ -448,8 +472,45 @@ async function loadNews() {
             .sort((a, b) =>
                 new Date(b.date || 0) - new Date(a.date || 0)
             );
+// AUTOMATIC TOP STORIES UPDATE
+if (published.length > 0) {
+    const featured = published[0];
 
-        container.innerHTML = "";
+    document.getElementById("featured-title").textContent =
+        getText(featured.title) || "Latest News";
+
+    document.getElementById("featured-summary").textContent =
+        getText(featured.summary);
+
+    document.getElementById("featured-link").href =
+        "article.html?file=" + encodeURIComponent(featured.filename);
+
+    const sideStories = document.querySelectorAll(".side-story");
+
+    sideStories.forEach((box, index) => {
+        const article = published[index + 1];
+
+        if (!article) return;
+
+        box.querySelector("span").textContent =
+            getText(article.category) || "LATEST";
+
+        box.querySelector("h3").textContent =
+            getText(article.title) || "Latest Story";
+
+        let link = box.querySelector("a");
+
+        if (!link) {
+            link = document.createElement("a");
+            box.appendChild(link);
+        }
+
+        link.textContent = "READ STORY";
+        link.href = "article.html?file=" +
+            encodeURIComponent(article.filename);
+    });
+    }
+     container.innerHTML = "";
 
         if (published.length === 0) {
             container.textContent = "No published news articles yet.";
