@@ -16,6 +16,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f4f4f4;
     color: #222;
+    line-height: 1.6;
 }
 
 header {
@@ -28,10 +29,6 @@ header {
 header h1 {
     color: #f5c518;
     font-size: 32px;
-}
-
-header p {
-    margin-top: 8px;
 }
 
 nav {
@@ -51,6 +48,7 @@ nav a {
     background: #f5c518;
     padding: 12px;
     font-weight: bold;
+    text-align: center;
 }
 
 .container {
@@ -96,6 +94,44 @@ nav a {
     color: #c8102e;
 }
 
+.article {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.article h3 {
+    color: #c8102e;
+    margin: 10px 0;
+}
+
+.article small {
+    color: #666;
+}
+
+.article button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #c8102e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.article img {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+.article-body {
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
 footer {
     background: #101820;
     color: white;
@@ -135,6 +171,12 @@ BREAKING NEWS | REAL FACT MEDIA – Bringing You Closer to the Truth.
 
 <h2 class="section-title">Latest News</h2>
 
+<div class="news-grid" id="latest-news">
+<p>Loading latest news...</p>
+</div>
+
+<h2 class="section-title">Our News Categories</h2>
+
 <div class="news-grid">
 
 <div class="card" id="politics">
@@ -171,6 +213,7 @@ BREAKING NEWS | REAL FACT MEDIA – Bringing You Closer to the Truth.
 
 <section id="contact">
 <h2 class="section-title">About Real Fact Media</h2>
+
 <p>Real Fact Media is an independent digital media organisation committed to truth, accountability, transparency and responsible journalism.</p>
 
 <br>
@@ -186,6 +229,120 @@ BREAKING NEWS | REAL FACT MEDIA – Bringing You Closer to the Truth.
 <p>Truth Without Compromise.</p>
 <p>© 2026 Real Fact Media. All Rights Reserved.</p>
 </footer>
+
+<script>
+const repository =
+"https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
+
+function getText(value) {
+    if (typeof value === "string") {
+        return value.replace(/<[^>]*>/g, " ").trim();
+    }
+
+    if (Array.isArray(value)) {
+        return value.map(getText).filter(Boolean).join("\n");
+    }
+
+    if (value && typeof value === "object") {
+        return Object.values(value).map(getText).filter(Boolean).join("\n");
+    }
+
+    return "";
+}
+
+async function loadNews() {
+    const container = document.getElementById("latest-news");
+
+    try {
+        const response = await fetch(
+            repository + "/contents/content/news?ref=main"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not access the news folder.");
+        }
+
+        const files = await response.json();
+
+        const articles = await Promise.all(
+            files
+                .filter(file => file.name.endsWith(".json"))
+                .map(async file => {
+                    const articleResponse = await fetch(file.download_url);
+                    if (!articleResponse.ok) return null;
+                    return await articleResponse.json();
+                })
+        );
+
+        const published = articles
+            .filter(article =>
+                article &&
+                (article.published === true ||
+                 article.published === "true")
+            )
+            .sort((a, b) =>
+                new Date(b.date || 0) - new Date(a.date || 0)
+            );
+
+        container.innerHTML = "";
+
+        if (published.length === 0) {
+            container.textContent = "No published news articles yet.";
+            return;
+        }
+
+        published.forEach(article => {
+            const card = document.createElement("div");
+            card.className = "article";
+
+            const title = document.createElement("h3");
+            title.textContent = getText(article.title) || "Untitled article";
+
+            const category = document.createElement("small");
+            category.textContent = getText(article.category);
+
+            const date = document.createElement("small");
+            date.textContent = article.date
+                ? " | " + article.date
+                : "";
+
+            const summary = document.createElement("p");
+            summary.textContent = getText(article.summary);
+
+            const button = document.createElement("button");
+            button.textContent = "Read Full Story";
+
+            const body = document.createElement("div");
+            body.className = "article-body";
+            body.hidden = true;
+            body.textContent = getText(article.body);
+
+            button.addEventListener("click", () => {
+                body.hidden = !body.hidden;
+                button.textContent = body.hidden
+                    ? "Read Full Story"
+                    : "Close Story";
+            });
+
+            card.appendChild(title);
+            card.appendChild(category);
+            card.appendChild(date);
+            card.appendChild(summary);
+            card.appendChild(button);
+            card.appendChild(body);
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent =
+            "News could not be loaded. Please try again later.";
+        console.error(error);
+    }
+}
+
+loadNews();
+</script>
 
 </body>
 </html>
