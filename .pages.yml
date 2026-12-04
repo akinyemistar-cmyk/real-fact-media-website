@@ -1,0 +1,59 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: news
+    label: News Articles
+    type: collection
+    path: content/news
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [title, date, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article Headline
+        type: string
+        required: true
+
+      - name: date
+        label: Publication Date
+        type: date
+
+      - name: category
+        label: News Category
+        type: select
+        options:
+          values:
+            - Politics
+            - Nigeria News
+            - World News
+            - Business
+            - Entertainment
+            - Sports
+            - Investigations
+
+      - name: summary
+        label: News Summary
+        type: text
+
+      - name: image
+        label: Featured Image
+        type: image
+
+      - name: body
+        label: Full News Article
+        type: rich-text
+
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+
+settings:
+  content:
+    merge: true
