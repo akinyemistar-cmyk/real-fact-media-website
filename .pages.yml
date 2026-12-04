@@ -23,10 +23,10 @@ content:
       - name: date
         label: Publication Date
         type: date
-
       - name: category
         label: News Category
         type: select
+        required: true
         options:
           values:
             - Politics
