@@ -45,10 +45,26 @@ nav a {
 }
 
 .breaking {
-    background: #f5c518;
+    background: #c8102e;
+    color: white;
     padding: 12px;
     font-weight: bold;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    overflow: hidden;
+}
+
+.breaking-label {
+    background: #101820;
+    color: #f5c518;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.breaking marquee {
+    flex: 1;
+    color: white;
 }
 
 .container {
@@ -159,7 +175,10 @@ footer {
 </nav>
 
 <div class="breaking">
-BREAKING NEWS | REAL FACT MEDIA – Bringing You Closer to the Truth.
+<span class="breaking-label">BREAKING NEWS</span>
+<marquee scrollamount="5">
+REAL FACT MEDIA | Bringing You Closer to the Truth.
+</marquee>
 </div>
 
 <div class="container">
