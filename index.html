@@ -270,7 +270,10 @@ async function loadNews() {
                 .map(async file => {
                     const articleResponse = await fetch(file.download_url);
                     if (!articleResponse.ok) return null;
-                    return await articleResponse.json();
+                    return {
+    ...(await articleResponse.json()),
+    filename: file.name
+};
                 })
         );
 
@@ -318,10 +321,9 @@ async function loadNews() {
             body.textContent = getText(article.body);
 
             button.addEventListener("click", () => {
-                body.hidden = !body.hidden;
-                button.textContent = body.hidden
-                    ? "Read Full Story"
-                    : "Close Story";
+    window.location.href =
+        "article.html?file=" + encodeURIComponent(article.filename);
+});
             });
 
             card.appendChild(title);
