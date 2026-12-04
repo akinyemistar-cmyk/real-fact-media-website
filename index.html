@@ -329,7 +329,9 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
 <div class="top-stories-content">
     <div class="featured-story">
         <div class="featured-image">
-            <span>TOP STORY</span>
+            <img id="featured-image" alt="Top Story" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+
+<span>TOP STORY</span>
         </div>
         <div class="featured-text">
             <small>EDITOR'S PICK</small>
@@ -480,7 +482,18 @@ if (published.length > 0) {
         getText(featured.title) || "Latest News";
 
     document.getElementById("featured-summary").textContent =
-        getText(featured.summary);
+        getText(featured.summary); const featuredImage = document.getElementById("featured-image");
+
+if (featured.image) {
+    featuredImage.src = new URL(
+        featured.image.replace(/^\/+/, ""),
+        window.location.href
+    ).href;
+
+    featuredImage.style.display = "block";
+} else {
+    featuredImage.style.display = "none";
+}
 
     document.getElementById("featured-link").href =
         "article.html?file=" + encodeURIComponent(featured.filename);
