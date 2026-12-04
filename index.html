@@ -227,11 +227,18 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
 }
 
 .featured-image {
+    position: relative;
     min-height: 280px;
     background: linear-gradient(135deg, #26394d, #101820);
     display: flex;
     align-items: flex-start;
     padding: 20px;
+    overflow: hidden;
+}
+
+.featured-image span {
+    position: relative;
+    z-index: 1;
 }
 
 .featured-image span {
@@ -482,8 +489,9 @@ if (published.length > 0) {
         getText(featured.title) || "Latest News";
 
     document.getElementById("featured-summary").textContent =
-        getText(featured.summary); const featuredImage = document.getElementById("featured-image");
+        getText(featured.summary);
 
+const featuredImage = document.getElementById("featured-image");
 if (featured.image) {
     featuredImage.src = new URL(
         featured.image.replace(/^\/+/, ""),
