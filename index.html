@@ -630,10 +630,12 @@ if (featured.image) {
     }
      container.innerHTML = "";
 
-        if (published.length === 0) {
-            container.textContent = "No published news articles yet.";
-            return;
-        }
+if (published.length === 0) {
+    container.textContent = "No published news articles yet.";
+    return;
+}
+
+published.forEach(article => {
 
         published.forEach(article => {
             const card = document.createElement("div");
