@@ -299,7 +299,54 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
     .featured-text h2 {
         font-size: 23px;
     }
-    }
+    } .media-hub {
+    padding: 40px 20px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.media-hub h2 {
+    color: #101820;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.media-card {
+    background: #101820;
+    color: white;
+    padding: 25px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.media-card:hover {
+    transform: translateY(-5px);
+}
+
+.media-card h3 {
+    color: #f5c518;
+    margin-bottom: 12px;
+}
+
+.media-card p {
+    margin-bottom: 20px;
+}
+
+.media-card button {
+    background: #c8102e;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
 </style>
 </head>
 
@@ -319,6 +366,11 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
 <a href="#nigeria">Nigeria</a>
 <a href="#business">Business</a>
 <a href="#world">World</a>
+<a href="#radio">Radio</a>
+<a href="#movies">Movies</a>
+<a href="#documentaries">Documentaries</a>
+<a href="#podcasts">Podcasts</a>
+<a href="#live">Live Broadcast</a>
 <a href="#contact">Contact</a>
 </nav>
 
@@ -358,6 +410,43 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
         </div>
     </div>
 </div>
+</section> <section class="media-hub" id="media-hub">
+    <h2>EXPLORE REAL FACT MEDIA</h2>
+    <p>Your home for news, entertainment and information.</p>
+
+    <div class="media-grid">
+
+        <div class="media-card" id="radio">
+            <h3>📻 Real Fact Radio</h3>
+            <p>Listen to news, music and live discussions.</p>
+            <button>Listen Live</button>
+        </div>
+
+        <div class="media-card" id="movies">
+            <h3>🎬 Real Fact Movies</h3>
+            <p>Discover African movies and entertainment.</p>
+            <button>Explore Movies</button>
+        </div>
+
+        <div class="media-card" id="documentaries">
+            <h3>🎥 Documentaries</h3>
+            <p>Discover stories, history and investigative reports.</p>
+            <button>Watch Documentaries</button>
+        </div>
+
+        <div class="media-card" id="podcasts">
+            <h3>🎙️ Real Fact Podcasts</h3>
+            <p>Listen to conversations that matter.</p>
+            <button>Listen to Podcasts</button>
+        </div>
+
+        <div class="media-card" id="live">
+            <h3>📡 Real Fact Live</h3>
+            <p>Watch live reports, interviews and events.</p>
+            <button>Watch Live</button>
+        </div>
+
+    </div>
 </section>
 <section class="hero">
 <h2>Welcome to Real Fact Media</h2>
