@@ -638,7 +638,21 @@ if (featured.image) {
         published.forEach(article => {
             const card = document.createElement("div");
             card.className = "article";
+const image = document.createElement("img");
 
+if (article.image) {
+    image.src = new URL(
+        article.image.replace(/^\/+/, ""),
+        window.location.href
+    ).href;
+
+    image.alt = getText(article.title) || "News image";
+    image.style.width = "100%";
+    image.style.height = "200px";
+    image.style.objectFit = "cover";
+
+    card.appendChild(image);
+    }
             const title = document.createElement("h3");
             title.textContent = getText(article.title) || "Untitled article";
 
