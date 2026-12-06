@@ -618,10 +618,9 @@ async function loadNews() {
         if (featured.image) {
 
             featuredImage.src = new URL(
-                featured.image,
-                window.location.href
-            ).href;
-
+    featured.image.replace(/^\/+/, ""),
+    window.location.href
+).href;
             featuredImage.style.display = "block";
 
         } else {
