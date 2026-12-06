@@ -497,7 +497,10 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
 </div>
 <div class="card" id="world">
 <h3>World News</h3>
-<p>Important developments and events from around the world.</p>
+<p>International news and global developments.</p>
+<div id="world-news">
+<p>Loading world news...</p>
+</div>
 </div>
 
 <div class="card">
@@ -685,7 +688,36 @@ if (businessContainer) {
     }
 }
 
+const worldContainer = document.getElementById("world-news");
 
+if (worldContainer) {
+    const worldArticles = published.filter(article =>
+        getText(article.category).toLowerCase().includes("world")
+    );
+
+    worldContainer.innerHTML = "";
+
+    if (worldArticles.length === 0) {
+        worldContainer.textContent = "No world news stories published yet.";
+    } else {
+        worldArticles.forEach(article => {
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+            worldContainer.appendChild(story);
+        });
+    }
+               
         document.getElementById("featured-title").textContent =
             getText(featured.title) || "Latest News";
 
