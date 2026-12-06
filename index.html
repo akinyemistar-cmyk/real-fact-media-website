@@ -148,7 +148,7 @@ nav a:hover { background: #101820; color: #f5c518; }
 
 .hero { background: linear-gradient(135deg, #101820, #25394d); color: white; padding: 75px 25px; text-align: center; margin-bottom: 35px; border-radius: 8px; border-bottom: 5px solid #f5c518; }
 
-.hero h2 { font-size: clamp(27px, 5vw, 40px); margin-bottom: 15px; line-height: 1.3; }
+.hero h2 { font-size: clamp(27px, 5vw, 40px); margin-bottom: 15px; line-height: 1.3f; }
 
 .hero p { max-width: 750px; margin: auto; font-size: 17px; }
 
@@ -523,326 +523,9 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
 <p>© 2026 Real Fact Media. All Rights Reserved.</p>
 </footer>
 
+
 <script>
-const repository =
-"https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
-
-function getText(value) {
-    if (typeof value === "string") {
-        return value.replace(/<[^>]*>/g, " ").trim();
-    }
-
-    if (Array.isArray(value)) {
-        return value.map(getText).filter(Boolean).join("\n");
-    }
-
-    if (value && typeof value === "object") {
-        return Object.values(value).map(getText).filter(Boolean).join("\n");
-    }
-
-    return "";
-}
-
-async function loadNews() {
-
-    const container = document.getElementById("latest-news");
-
-    try {
-
-        const response = await fetch(
-            repository + "/contents/content/news?ref=main"
-        );
-
-        if (!response.ok) {
-            throw new Error("Unable to access news folder.");
-        }
-
-        const files = await response.json();
-
-        const articles = await Promise.all(
-
-            files
-                .filter(file =>
-                    file.name &&
-                    file.name.toLowerCase().endsWith(".json")
-                )
-                .map(async file => {
-
-                    const result = await fetch(file.download_url);
-
-                    if (!result.ok) return null;
-
-                    return {
-                        ...(await result.json()),
-                        filename: file.name
-                    };
-                })
-        );
-
-        const published = articles
-            .filter(article =>
-                article &&
-                (
-                    article.published === true ||
-                    article.published === "true"
-                )
-            )
-            .sort((a, b) =>
-                new Date(b.date || 0) - new Date(a.date || 0)
-            );
-
-        container.innerHTML = "";
-
-        if (published.length === 0) {
-
-            container.textContent =
-                "No published news articles yet.";
-
-            return;
-        }
-
-        // UPDATE TOP STORIES
-
-        const featured = published[0];
-
-        document.getElementById("featured-title").textContent =
-            getText(featured.title) || "Latest News";
-
-        document.getElementById("featured-summary").textContent =
-            getText(featured.summary);
-
-        const featuredImage =
-            document.getElementById("featured-image");
-
-        if (featured.image) {
-
-            featuredImage.src = new URL(
-    featured.image.replace(/^\/+/, ""),
-    window.location.href
-).href;
-            featuredImage.style.display = "block";
-
-        } else {
-
-            featuredImage.style.display = "none";
-        }
-
-        document.getElementById("featured-link").href =
-            "article.html?file=" +
-            encodeURIComponent(featured.filename);
-
-
-        // UPDATE SIDE STORIES
-
-        sideStories.forEach((box, index) => {
-
-    const article = published[index + 1];
-
-    if (!article) return;
-
-    // UPDATE CATEGORY
-    box.querySelector("span").textContent =
-        getText(article.category) || "LATEST";
-
-    // UPDATE HEADLINE
-    box.querySelector("h3").textContent =
-        getText(article.title) || "Latest Story";
-
-    // ADD NEWS IMAGE
-    let storyImage = box.querySelector(".side-story-image");
-
-    if (article.image) {
-
-        if (!storyImage) {
-            storyImage = document.createElement("img");
-            storyImage.className = "side-story-image";
-            box.prepend(storyImage);
-        }
-
-        storyImage.src = new URL(
-            article.image.replace(/^\/+/, ""),
-            window.location.href
-        ).href;
-
-        storyImage.alt = getText(article.title);
-
-        storyImage.style.width = "100%";
-        storyImage.style.height = "160px";
-        storyImage.style.objectFit = "cover";
-        storyImage.style.borderRadius = "7px";
-        storyImage.style.marginBottom = "15px";
-
-
-
-const repository =
-"https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
-
-function getText(value) {
-
-    if (typeof value === "string") {
-        return value.replace(/<[^>]*>/g, " ").trim();
-    }
-
-    if (Array.isArray(value)) {
-        return value.map(getText).filter(Boolean).join("\n");
-    }
-
-    if (value && typeof value === "object") {
-        return Object.values(value)
-            .map(getText)
-            .filter(Boolean)
-            .join("\n");
-    }
-
-    return "";
-}
-
-function getImageUrl(path) {
-
-    if (!path) return "";
-
-    return new URL(
-        path.replace(/^\/+/, ""),
-        window.location.href
-    ).href;
-}
-
-async function loadNews() {
-
-    const container = document.getElementById("latest-news");
-
-    const sideStories =
-        document.querySelectorAll(".side-story");
-
-    try {
-
-        const response = await fetch(
-            repository + "/contents/content/news?ref=main"
-        );
-
-        if (!response.ok) {
-            throw new Error(
-                "News folder error: " + response.status
-            );
-        }
-
-        const files = await response.json();
-
-        const articles = await Promise.all(
-
-            files
-                .filter(file =>
-                    file.type === "file" &&
-                    file.name.toLowerCase().endsWith(".json")
-                )
-
-                .map(async file => {
-
-                    const result = await fetch(file.download_url);
-
-                    if (!result.ok) return null;
-
-                    return {
-                        ...(await result.json()),
-                        filename: file.name
-                    };
-
-                })
-        );
-
-        const published = articles
-
-            .filter(article =>
-                article &&
-                (
-                    article.published === true ||
-                    article.published === "true"
-                )
-            )
-
-            .sort((a, b) =>
-                new Date(b.date || 0) -
-                new Date(a.date || 0)
-            );
-
-        container.innerHTML = "";
-
-        if (published.length === 0) {
-
-            container.textContent =
-                "No published news articles yet.";
-
-            return;
-        }
-
-        // FEATURED NEWS
-
-        const featured = published[0];
-
-        document.getElementById("featured-title").textContent =
-            getText(featured.title) || "Latest News";
-
-        document.getElementById("featured-summary").textContent =
-            getText(featured.summary);
-
-        const featuredImage =
-            document.getElementById("featured-image");
-
-        if (featured.image) {
-
-            featuredImage.src =
-                getImageUrl(featured.image);
-
-            featuredImage.style.display = "block";
-
-            featuredImage.onerror = function() {
-                this.style.display = "none";
-            };
-
-        } else {
-
-            featuredImage.style.display = "none";
-        }
-
-        document.getElementById("featured-link").href =
-            "article.html?file=" +
-            encodeURIComponent(featured.filename);
-
-
-        // SIDE STORIES
-
-        sideStories.forEach((box, index) => {
-
-            const article = published[index + 1];
-
-            if (!article) {
-
-                box.style.display = "none";
-                return;
-
-            }
-
-            box.style.display = "block";
-
-            box.querySelector("span").textContent =
-                getText(article.category) || "LATEST";
-
-            box.querySelector("h3").textContent =
-                getText(article.title) || "Latest Story";
-
-            let storyImage =
-                box.querySelector(".side-story-image");
-
-            if (article.image) {
-
-const repository =
-"https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
-
-function getText(value) {
-    if (typeof value === "string") {
-
-const repository =
-"https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
+const repository = "https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
 
 function getText(value) {
     if (typeof value === "string") {
@@ -864,6 +547,9 @@ function getImageUrl(path) {
 
 async function loadNews() {
     const container = document.getElementById("latest-news");
+
+    if (!container) return;
+
     const sideStories = document.querySelectorAll(".side-story");
 
     try {
@@ -876,13 +562,13 @@ async function loadNews() {
         const files = await response.json();
 
         const articles = await Promise.all(
-            files
-                .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".json"))
-                .map(async file => {
-                    const result = await fetch(file.download_url);
-                    if (!result.ok) return null;
-                    return { ...(await result.json()), filename: file.name };
-                })
+            files.filter(file =>
+                file.type === "file" && file.name.toLowerCase().endsWith(".json")
+            ).map(async file => {
+                const result = await fetch(file.download_url);
+                if (!result.ok) return null;
+                return { ...(await result.json()), filename: file.name };
+            })
         );
 
         const published = articles
@@ -908,14 +594,13 @@ async function loadNews() {
 
         const featuredImage = document.getElementById("featured-image");
 
-        if (featured.image) {
-            featuredImage.src = getImageUrl(featured.image);
-            featuredImage.style.display = "block";
-            featuredImage.onerror = function() {
-                this.style.display = "none";
-            };
-        } else {
-            featuredImage.style.display = "none";
+        if (featuredImage) {
+            if (featured.image) {
+                featuredImage.src = getImageUrl(featured.image);
+                featuredImage.style.display = "block";
+            } else {
+                featuredImage.style.display = "none";
+            }
         }
 
         document.getElementById("featured-link").href =
@@ -930,7 +615,6 @@ async function loadNews() {
             }
 
             box.style.display = "block";
-
             box.querySelector("span").textContent =
                 getText(article.category) || "LATEST";
 
@@ -951,14 +635,7 @@ async function loadNews() {
                 storyImage.style.width = "100%";
                 storyImage.style.height = "160px";
                 storyImage.style.objectFit = "cover";
-                storyImage.style.borderRadius = "7px";
                 storyImage.style.marginBottom = "15px";
-
-                storyImage.onerror = function() {
-                    this.style.display = "none";
-                };
-            } else if (storyImage) {
-                storyImage.remove();
             }
 
             let link = box.querySelector("a");
@@ -969,8 +646,8 @@ async function loadNews() {
             }
 
             link.textContent = "READ STORY";
-            link.href =
-                "article.html?file=" + encodeURIComponent(article.filename);
+            link.href = "article.html?file=" +
+                encodeURIComponent(article.filename);
         });
 
         published.forEach(article => {
@@ -984,22 +661,11 @@ async function loadNews() {
                 image.style.width = "100%";
                 image.style.height = "200px";
                 image.style.objectFit = "cover";
-
-                image.onerror = function() {
-                    this.style.display = "none";
-                };
-
                 card.appendChild(image);
             }
 
             const title = document.createElement("h3");
-            title.textContent = getText(article.title) || "Untitled Article";
-
-            const category = document.createElement("small");
-            category.textContent = getText(article.category);
-
-            const date = document.createElement("small");
-            date.textContent = article.date ? " | " + article.date : "";
+            title.textContent = getText(article.title);
 
             const summary = document.createElement("p");
             summary.textContent = getText(article.summary);
@@ -1007,14 +673,12 @@ async function loadNews() {
             const button = document.createElement("button");
             button.textContent = "Read Full Story";
 
-            button.addEventListener("click", () => {
+            button.onclick = () => {
                 window.location.href =
                     "article.html?file=" + encodeURIComponent(article.filename);
-            });
+            };
 
             card.appendChild(title);
-            card.appendChild(category);
-            card.appendChild(date);
             card.appendChild(summary);
             card.appendChild(button);
 
