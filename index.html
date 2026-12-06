@@ -491,8 +491,10 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
 <div class="card" id="business">
 <h3>Business & Economy</h3>
 <p>Updates on markets, finance, business and economic policies.</p>
+<div id="business-news">
+<p>Loading business stories...</p>
 </div>
-
+</div>
 <div class="card" id="world">
 <h3>World News</h3>
 <p>Important developments and events from around the world.</p>
@@ -650,7 +652,39 @@ if (nigeriaContainer) {
             nigeriaContainer.appendChild(story);
         });
     }
+       }
+    
+   const businessContainer = document.getElementById("business-news");
+
+if (businessContainer) {
+    const businessArticles = published.filter(article =>
+        getText(article.category).toLowerCase().includes("business")
+    );
+
+    businessContainer.innerHTML = "";
+
+    if (businessArticles.length === 0) {
+        businessContainer.textContent = "No business stories published yet.";
+    } else {
+        businessArticles.forEach(article => {
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+            businessContainer.appendChild(story);
+        });
+    }
 }
+
 
         document.getElementById("featured-title").textContent =
             getText(featured.title) || "Latest News";
