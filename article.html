@@ -203,12 +203,23 @@ async function loadArticle() {
         box.append(category, title, date);
 
         if (article.image) {
-            const img = document.createElement("img");
-            img.className = "featured-image";
-            img.src = cleanText(article.image);
-            img.alt = cleanText(article.title);
-            box.appendChild(img);
-        }
+    const img = document.createElement("img");
+
+    img.className = "featured-image";
+
+    img.src = new URL(
+        cleanText(article.image).replace(/^\/+/, ""),
+        window.location.href
+    ).href;
+
+    img.alt = cleanText(article.title);
+
+    img.onerror = function() {
+        this.style.display = "none";
+    };
+
+    box.appendChild(img);
+}
 
         const summary = document.createElement("p");
         summary.className = "summary";
