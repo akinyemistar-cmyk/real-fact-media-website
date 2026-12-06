@@ -475,6 +475,9 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
 <div class="card" id="politics">
 <h3>Politics</h3>
 <p>Stay informed about Nigerian politics, governance, elections and democracy.</p>
+<div id="politics-news">
+<p>Loading political stories...</p>
+</div>
 </div>
 
 <div class="card" id="nigeria">
@@ -585,6 +588,36 @@ async function loadNews() {
         }
 
         const featured = published[0];
+       const politicsContainer = document.getElementById("politics-news");
+
+if (politicsContainer) {
+    const politicsArticles = published.filter(article =>
+        getText(article.category).toLowerCase().includes("politic")
+    );
+
+    politicsContainer.innerHTML = "";
+
+    if (politicsArticles.length === 0) {
+        politicsContainer.textContent = "No political stories published yet.";
+    } else {
+        politicsArticles.forEach(article => {
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+            politicsContainer.appendChild(story);
+        });
+    }
+}
 
         document.getElementById("featured-title").textContent =
             getText(featured.title) || "Latest News";
