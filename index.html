@@ -681,9 +681,9 @@ async function loadNews() {
                 const image = document.createElement("img");
 
                 image.src = new URL(
-                    article.image,
-                    window.location.href
-                ).href;
+    article.image.replace(/^\/+/, ""),
+    window.location.href
+).href;
 
                 image.alt = getText(article.title);
 
