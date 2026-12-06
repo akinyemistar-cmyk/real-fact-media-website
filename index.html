@@ -590,8 +590,7 @@ async function loadNews() {
             return;
         }
 
-        const featured = published[0];
-       const politicsContainer = document.getElementById("politics-news");
+        const politicsContainer = document.getElementById("politics-news");
 
 if (politicsContainer) {
     const politicsArticles = published.filter(article =>
@@ -618,6 +617,37 @@ if (politicsContainer) {
             story.appendChild(summary);
             story.appendChild(link);
             politicsContainer.appendChild(story);
+        });
+    }
+}
+
+const nigeriaContainer = document.getElementById("nigeria-news");
+
+if (nigeriaContainer) {
+    const nigeriaArticles = published.filter(article =>
+        getText(article.category).toLowerCase().includes("nigeria")
+    );
+
+    nigeriaContainer.innerHTML = "";
+
+    if (nigeriaArticles.length === 0) {
+        nigeriaContainer.textContent = "No Nigerian stories published yet.";
+    } else {
+        nigeriaArticles.forEach(article => {
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+            nigeriaContainer.appendChild(story);
         });
     }
 }
