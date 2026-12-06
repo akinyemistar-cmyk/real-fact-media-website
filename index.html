@@ -503,18 +503,21 @@ REAL FACT MEDIA | Bringing You Closer to the Truth.
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="investigations">
 <h3>Investigations</h3>
 <p>In-depth reporting, accountability journalism and public interest stories.</p>
+<div id="investigations-news">
+<p>Loading investigation stories...</p>
+</div>
 </div>
 
-<div class="card">
+<div class="card" id="entertainment">
 <h3>Entertainment & Sports</h3>
 <p>Latest entertainment, celebrity and sporting developments.</p>
+<div id="entertainment-news">
+<p>Loading entertainment stories...</p>
 </div>
-
 </div>
-
 <section id="contact">
 <h2 class="section-title">About Real Fact Media</h2>
 
@@ -714,11 +717,71 @@ if (worldContainer) {
             story.appendChild(title);
             story.appendChild(summary);
             story.appendChild(link);
-            worldContainer.appendChild(story);
+           worldContainer.appendChild(story);
         });
     }
-               
-        document.getElementById("featured-title").textContent =
+} 
+       const investigationsContainer = document.getElementById("investigations-news");
+
+if (investigationsContainer) {
+    const investigationArticles = published.filter(article =>
+        getText(article.category).toLowerCase().includes("investigation")
+    );
+
+    investigationsContainer.innerHTML = "";
+
+    if (investigationArticles.length === 0) {
+        investigationsContainer.textContent = "No investigation stories published yet.";
+    } else {
+        investigationArticles.forEach(article => {
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+            investigationsContainer.appendChild(story);
+        });
+    }
+}
+       const entertainmentContainer = document.getElementById("entertainment-news");
+
+if (entertainmentContainer) {
+    const entertainmentArticles = published.filter(article =>
+        getText(article.category).toLowerCase().includes("entertainment")
+    );
+
+    entertainmentContainer.innerHTML = "";
+
+    if (entertainmentArticles.length === 0) {
+        entertainmentContainer.textContent = "No entertainment stories published yet.";
+    } else {
+        entertainmentArticles.forEach(article => {
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+            entertainmentContainer.appendChild(story);
+        });
+    }
+   }
+       document.getElementById("featured-title").textContent =
             getText(featured.title) || "Latest News";
 
         document.getElementById("featured-summary").textContent =
