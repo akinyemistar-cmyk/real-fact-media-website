@@ -727,167 +727,266 @@ if (investigationsContainer) {
     const investigationArticles = published.filter(article =>
         getText(article.category).toLowerCase().includes("investigation")
     );
+async function loadNews() {
+    const container = document.getElementById("latest-news");
 
-    investigationsContainer.innerHTML = "";
+    if (!container) return;
 
-    if (investigationArticles.length === 0) {
-        investigationsContainer.textContent = "No investigation stories published yet.";
-    } else {
-        investigationArticles.forEach(article => {
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
+    const sideStories = document.querySelectorAll(".side-story");
 
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" + encodeURIComponent(article.filename);
+    const NEWS_URL = new URL("news.json", document.baseURI);
 
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-            investigationsContainer.appendChild(story);
-        });
-    }
-}
-       const entertainmentContainer = document.getElementById("entertainment-news");
+    let published = [];
 
-if (entertainmentContainer) {
-    const entertainmentArticles = published.filter(article =>
-        getText(article.category).toLowerCase().includes("entertainment")
-    );
+    try {
+        const response = await fetch(
+            NEWS_URL.href + "?t=" + Date.now(),
+            { cache: "no-store" }
+        );
 
-    entertainmentContainer.innerHTML = "";
-
-    if (entertainmentArticles.length === 0) {
-        entertainmentContainer.textContent = "No entertainment stories published yet.";
-    } else {
-        entertainmentArticles.forEach(article => {
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
-
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" + encodeURIComponent(article.filename);
-
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-            entertainmentContainer.appendChild(story);
-        });
-    }
-   }
-       document.getElementById("featured-title").textContent =
-            getText(featured.title) || "Latest News";
-
-        document.getElementById("featured-summary").textContent =
-            getText(featured.summary);
-
-        const featuredImage = document.getElementById("featured-image");
-
-        if (featuredImage) {
-            if (featured.image) {
-                featuredImage.src = getImageUrl(featured.image);
-                featuredImage.style.display = "block";
-            } else {
-                featuredImage.style.display = "none";
-            }
+        if (!response.ok) {
+            throw new Error("News loading failed: " + response.status);
         }
 
-        document.getElementById("featured-link").href =
-            "article.html?file=" + encodeURIComponent(featured.filename);
+        const data = await response.json();
 
-        sideStories.forEach((box, index) => {
-            const article = published[index + 1];
+        published = (data.articles || [])
+            .filter(article =>
+                article &&
+                article.filename &&
+                (article.published === true ||
+                 article.published === "true")
+            );
 
-            if (!article) {
-                box.style.display = "none";
-                return;
-            }
+        published.sort((a, b) =>
+            new Date(b.date || 0) - new Date(a.date || 0)
+        );
 
-            box.style.display = "block";
-            box.querySelector("span").textContent =
-                getText(article.category) || "LATEST";
+        // Remove duplicate titles
+        const seen = new Set();
 
-            box.querySelector("h3").textContent =
-                getText(article.title) || "Latest Story";
+        published = published.filter(article => {
+            const title = getText(article.title)
+                .trim()
+                .toLowerCase();
 
-            let storyImage = box.querySelector(".side-story-image");
+            if (!title || seen.has(title)) return false;
 
-            if (article.image) {
-                if (!storyImage) {
-                    storyImage = document.createElement("img");
-                    storyImage.className = "side-story-image";
-                    box.prepend(storyImage);
-                }
-
-                storyImage.src = getImageUrl(article.image);
-                storyImage.alt = getText(article.title);
-                storyImage.style.width = "100%";
-                storyImage.style.height = "160px";
-                storyImage.style.objectFit = "cover";
-                storyImage.style.marginBottom = "15px";
-            }
-
-            let link = box.querySelector("a");
-
-            if (!link) {
-                link = document.createElement("a");
-                box.appendChild(link);
-            }
-
-            link.textContent = "READ STORY";
-            link.href = "article.html?file=" +
-                encodeURIComponent(article.filename);
+            seen.add(title);
+            return true;
         });
 
-        published.forEach(article => {
-            const card = document.createElement("div");
-            card.className = "article";
-
-            if (article.image) {
-                const image = document.createElement("img");
-                image.src = getImageUrl(article.image);
-                image.alt = getText(article.title);
-                image.style.width = "100%";
-                image.style.height = "200px";
-                image.style.objectFit = "cover";
-                card.appendChild(image);
-            }
-
-            const title = document.createElement("h3");
-            title.textContent = getText(article.title);
-
-            const summary = document.createElement("p");
-            summary.textContent = getText(article.summary);
-
-            const button = document.createElement("button");
-            button.textContent = "Read Full Story";
-
-            button.onclick = () => {
-                window.location.href =
-                    "article.html?file=" + encodeURIComponent(article.filename);
-            };
-
-            card.appendChild(title);
-            card.appendChild(summary);
-            card.appendChild(button);
-
-            container.appendChild(card);
-        });
+        // Save a backup
+        localStorage.setItem(
+            "realFactNewsBackup",
+            JSON.stringify(published)
+        );
 
     } catch (error) {
-        console.error("Real Fact Media Error:", error);
-        container.textContent =
-            "News could not be loaded. Please try again later.";
+
+        console.error("Real Fact Media News Error:", error);
+
+        const backup = localStorage.getItem("realFactNewsBackup");
+
+        if (backup) {
+            published = JSON.parse(backup);
+        } else {
+            container.textContent =
+                "News temporarily unavailable. Please try again.";
+            return;
+        }
     }
+
+    container.innerHTML = "";
+
+    if (published.length === 0) {
+        container.textContent = "No published news articles yet.";
+        return;
+    }
+
+    // Display category stories
+    const categories = {
+        "politics-news": "politic",
+        "nigeria-news": "nigeria",
+        "business-news": "business",
+        "world-news": "world",
+        "investigations-news": "investigation",
+        "entertainment-news": "entertainment"
+    };
+
+    Object.entries(categories).forEach(([id, keyword]) => {
+
+        const section = document.getElementById(id);
+
+        if (!section) return;
+
+        const articles = published.filter(article =>
+            getText(article.category)
+                .toLowerCase()
+                .includes(keyword)
+        );
+
+        section.innerHTML = "";
+
+        if (articles.length === 0) {
+            section.textContent =
+                "No " + keyword + " stories published yet.";
+            return;
+        }
+
+        articles.forEach(article => {
+
+            const story = document.createElement("div");
+            const title = document.createElement("h4");
+            const summary = document.createElement("p");
+            const link = document.createElement("a");
+
+            title.textContent = getText(article.title);
+            summary.textContent = getText(article.summary);
+
+            link.textContent = "Read Full Story";
+            link.href = "article.html?file=" +
+                encodeURIComponent(article.filename);
+
+            story.appendChild(title);
+            story.appendChild(summary);
+            story.appendChild(link);
+
+            section.appendChild(story);
+        });
+    });
+
+    // Featured Top Story
+    const featured = published[0];
+
+    const featuredTitle = document.getElementById("featured-title");
+    const featuredSummary = document.getElementById("featured-summary");
+    const featuredImage = document.getElementById("featured-image");
+    const featuredLink = document.getElementById("featured-link");
+
+    if (featuredTitle) {
+        featuredTitle.textContent = getText(featured.title);
+    }
+
+    if (featuredSummary) {
+        featuredSummary.textContent = getText(featured.summary);
+    }
+
+    if (featuredImage) {
+        if (featured.image) {
+            featuredImage.src = getImageUrl(featured.image);
+            featuredImage.style.display = "block";
+        } else {
+            featuredImage.style.display = "none";
+        }
+    }
+
+    if (featuredLink) {
+        featuredLink.href = "article.html?file=" +
+            encodeURIComponent(featured.filename);
+    }
+
+    // Side Stories
+    sideStories.forEach((box, index) => {
+
+        const article = published[index + 1];
+
+        if (!article) {
+            box.style.display = "none";
+            return;
+        }
+
+        box.style.display = "block";
+
+        const category = box.querySelector("span");
+        const title = box.querySelector("h3");
+
+        if (category) {
+            category.textContent =
+                getText(article.category) || "LATEST";
+        }
+
+        if (title) {
+            title.textContent = getText(article.title);
+        }
+
+        let link = box.querySelector("a");
+
+        if (!link) {
+            link = document.createElement("a");
+            box.appendChild(link);
+        }
+
+        link.textContent = "READ STORY";
+        link.href = "article.html?file=" +
+            encodeURIComponent(article.filename);
+
+        let image = box.querySelector(".side-story-image");
+
+        if (article.image) {
+
+            if (!image) {
+                image = document.createElement("img");
+                image.className = "side-story-image";
+                box.prepend(image);
+            }
+
+            image.src = getImageUrl(article.image);
+            image.alt = getText(article.title);
+            image.style.width = "100%";
+            image.style.height = "160px";
+            image.style.objectFit = "cover";
+        }
+    });
+
+    // Latest News
+    published.forEach(article => {
+
+        const card = document.createElement("div");
+        card.className = "article";
+
+        if (article.image) {
+
+            const image = document.createElement("img");
+
+            image.src = getImageUrl(article.image);
+            image.alt = getText(article.title);
+
+            image.style.width = "100%";
+            image.style.height = "200px";
+            image.style.objectFit = "cover";
+
+            card.appendChild(image);
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = getText(article.title);
+
+        const summary = document.createElement("p");
+        summary.textContent = getText(article.summary);
+
+        const button = document.createElement("button");
+
+        button.textContent = "Read Full Story";
+
+        button.onclick = () => {
+            window.location.href =
+                "article.html?file=" +
+                encodeURIComponent(article.filename);
+        };
+
+        card.appendChild(title);
+        card.appendChild(summary);
+        card.appendChild(button);
+
+        container.appendChild(card);
+    });
 }
 
+// Refresh news every five minutes
 loadNews();
+
+setInterval(loadNews, 5 * 60 * 1000);
 </script>
 <section class="breaking-news">
   <div class="breaking-label">BREAKING NEWS</div>
