@@ -335,45 +335,28 @@ nav a:hover {
     margin-bottom: 12px;
 }
     
-/* ONLINE HEADLINES - SIMPLE LIST */
-
 #online-headlines {
     display: block;
     max-width: 1200px;
     margin: 20px auto;
-    padding: 0 10px;
+    padding: 10px 15px;
 }
 
 .online-headline {
-    background: white;
-    padding: 18px;
-    margin-bottom: 12px;
-    border-left: 4px solid #c8102e;
+    padding: 12px 0;
+    margin: 0;
     border-bottom: 1px solid #ddd;
 }
 
-.online-headline h3 {
-    color: #101820;
-    font-size: 18px;
-    margin: 8px 0;
-}
-
-.online-headline p {
-    color: #555;
-    font-size: 14px;
-}
-
-.online-headline small {
-    color: #c8102e;
-    font-weight: bold;
-}
-
 .online-headline a {
-    display: inline-block;
-    color: #c8102e;
-    font-weight: bold;
-    margin-top: 10px;
+    color: #101820;
     text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.online-headline a:hover {
+    color: #c8102e;
 }
 /* MEDIA HUB */
 
@@ -1236,77 +1219,58 @@ async function loadOnlineHeadlines() {
 
 async function loadOnlineHeadlines() {
 
-    const container = document.getElementById("online-headlines");
+const container = document.getElementById("online-headlines");
 
-    if (!container) return;
+if (!container) return;
 
-    try {
+try {
 
-        const response = await fetch(
-            "online-news.json?t=" + Date.now(),
-            { cache: "no-store" }
-        );
+    const response = await fetch(
+        "online-news.json?t=" + Date.now(),
+        { cache: "no-store" }
+    );
 
-        if (!response.ok) {
-            throw new Error("Could not load headlines");
-        }
-
-        const data = await response.json();
-        const articles = data.articles || [];
-
-        container.innerHTML = "";
-
-        articles.slice(0, 12).forEach(article => {
-
-            const story = document.createElement("div");
-            story.className = "online-headline";
-
-            const category = document.createElement("small");
-            category.textContent = article.category || "LATEST NEWS";
-
-            const title = document.createElement("h3");
-            title.textContent = article.title || "Untitled story";
-
-            const summary = document.createElement("p");
-            summary.textContent = article.summary || "";
-
-            const source = document.createElement("small");
-            source.textContent =
-                "Source: " + (article.source || "News publisher");
-
-            const link = document.createElement("a");
-            link.textContent = "READ FULL STORY";
-            link.href = article.link || "#";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-
-            story.appendChild(category);
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(source);
-            story.appendChild(document.createElement("br"));
-            story.appendChild(link);
-
-            container.appendChild(story);
-
-        });
-
-        if (articles.length === 0) {
-            container.textContent = "No new headlines available.";
-        }
-
-    } catch (error) {
-
-        container.textContent =
-            "Headlines could not be loaded. Please try again.";
-
-        console.error(error);
+    if (!response.ok) {
+        throw new Error("News file not found");
     }
+
+    const data = await response.json();
+    const articles = data.articles || [];
+
+    container.innerHTML = "";
+
+    articles.slice(0, 12).forEach(article => {
+
+        const headline = document.createElement("p");
+        headline.className = "online-headline";
+
+        const link = document.createElement("a");
+
+        link.textContent = article.title;
+        link.href = article.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        headline.appendChild(link);
+        container.appendChild(headline);
+
+    });
+
+    if (articles.length === 0) {
+        container.textContent = "No new headlines available.";
+    }
+
+} catch (error) {
+
+    container.textContent =
+        "Headlines could not be loaded. Please try again.";
+
+    console.error(error);
+}
+
 }
 
 loadOnlineHeadlines();
-
-setInterval(loadOnlineHeadlines, 30 * 60 * 1000);
     </script>
 </body>
    </html>
