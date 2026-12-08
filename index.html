@@ -334,7 +334,76 @@ nav a:hover {
     border-radius: 5px;
     margin-bottom: 12px;
 }
+    
+/* ONLINE NEWS HEADLINES */
 
+#online-headlines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.online-news-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.online-news-card:hover {
+    transform: translateY(-5px);
+}
+
+.online-news-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.online-news-content {
+    padding: 18px;
+}
+
+.online-news-category {
+    color: #c8102e;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.online-news-card h3 {
+    color: #101820;
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.online-news-card p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.online-news-source {
+    display: block;
+    margin-top: 15px;
+    color: #777;
+    font-size: 12px;
+}
+
+.online-news-card a {
+    display: inline-block;
+    background: #c8102e;
+    color: white;
+    padding: 10px 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
 /* MEDIA HUB */
 
 .media-hub {
@@ -1208,20 +1277,36 @@ async function loadOnlineHeadlines() {
         articles.slice(0, 12).forEach(article => {
 
             const card = document.createElement("div");
-            card.style.padding = "15px";
-            card.style.marginBottom = "15px";
-            card.style.borderBottom = "1px solid #ccc";
+            card.className = "online-news-card";
 
-            const category = document.createElement("small");
+            if (article.image) {
+                const image = document.createElement("img");
+                image.src = article.image;
+                image.alt = article.title || "News image";
+                image.loading = "lazy";
+
+                image.onerror = function() {
+                    this.style.display = "none";
+                };
+
+                card.appendChild(image);
+            }
+
+            const content = document.createElement("div");
+            content.className = "online-news-content";
+
+            const category = document.createElement("span");
+            category.className = "online-news-category";
             category.textContent = article.category || "LATEST NEWS";
 
             const title = document.createElement("h3");
             title.textContent = article.title || "Untitled story";
 
             const summary = document.createElement("p");
-            summary.textContent = article.summary || "";
+            summary.textContent = article.summary || "Read the latest report.";
 
             const source = document.createElement("small");
+            source.className = "online-news-source";
             source.textContent = "Source: " + (article.source || "News publisher");
 
             const link = document.createElement("a");
@@ -1230,13 +1315,13 @@ async function loadOnlineHeadlines() {
             link.target = "_blank";
             link.rel = "noopener noreferrer";
 
-            card.appendChild(category);
-            card.appendChild(title);
-            card.appendChild(summary);
-            card.appendChild(source);
-            card.appendChild(document.createElement("br"));
-            card.appendChild(link);
+            content.appendChild(category);
+            content.appendChild(title);
+            content.appendChild(summary);
+            content.appendChild(source);
+            content.appendChild(link);
 
+            card.appendChild(content);
             container.appendChild(card);
         });
 
