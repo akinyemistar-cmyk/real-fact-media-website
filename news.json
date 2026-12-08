@@ -1,4 +1,68 @@
 {
-  "articles": [],
-  "lastUpdated": ""
+  "articles": [
+    {
+      "filename": "asteroid-16-psyche-is-one-of-the-most-unusual-objects-in-the-asteroid-belt-between-mars-and-jupiter.json",
+      "title": "Asteroid 16 Psyche: One of the Most Unusual Objects in the Asteroid Belt",
+      "date": "2026-12-06",
+      "category": "World News",
+      "summary": "Asteroid 16 Psyche is a metal-rich object that could help scientists understand how planetary cores formed.",
+      "image": "/uploads/1796592971591.jpg",
+      "published": true
+    },
+    {
+      "filename": "bandit-killings.json",
+      "title": "Bandit Killings",
+      "date": "2026-12-06",
+      "category": "Investigations",
+      "summary": "A report examining alleged attacks and violence in Plateau State.",
+      "image": "/uploads/1796593423259.jpg",
+      "published": true
+    },
+    {
+      "filename": "public-announcement.json",
+      "title": "PUBLIC ANNOUNCEMENT!!!",
+      "date": "2026-12-06",
+      "category": "Entertainment",
+      "summary": "Actor Abdulgafar Ahmed Abiola makes a public statement concerning his role in Jagun Jagun.",
+      "image": "/uploads/1796593243698.jpg",
+      "published": true
+    },
+    {
+      "filename": "sowore-s-people-s-coalition.json",
+      "title": "SOWORE’S PEOPLE’S COALITION",
+      "date": "2026-12-06",
+      "category": "Politics",
+      "summary": "An examination of the People's Coalition approach and its political strategy.",
+      "image": "/uploads/1796580920487.jpg",
+      "published": true
+    },
+    {
+      "filename": "over-30-feared-k-lled-1-000-houses-churches-burnt-as-fresh-att-cks-hit-plateau-communities.json",
+      "title": "Over 30 Feared Killed, 1,000 Houses, Churches Burnt As Fresh Attacks Hit Plateau Communities",
+      "date": "2026-12-05",
+      "category": "Nigeria News",
+      "summary": "Reports of casualties and destruction following attacks on communities in Plateau State.",
+      "image": "/uploads/1796489513495.jpg",
+      "published": true
+    },
+    {
+      "filename": "real-fact-media-launches-its-digital-newsroom.json",
+      "title": "Real Fact Media Launches Its Digital Newsroom",
+      "date": "2026-12-05",
+      "category": "Nigeria News",
+      "summary": "Real Fact Media expands its digital presence with a newsroom focused on credible journalism and public-interest reporting.",
+      "image": "/uploads/HQK0M_0X0AA5qIw.jpg",
+      "published": true
+    },
+    {
+      "filename": "real-fact-media-begins-digital-news-operations-in-nigeria.json",
+      "title": "REAL FACT MEDIA BEGINS DIGITAL NEWS OPERATIONS IN NIGERIA",
+      "date": "2026-12-04",
+      "category": "Nigeria News",
+      "summary": "Real Fact Media officially launches its digital news platform.",
+      "image": "/uploads/file_000000009544821085c54ae212a595cd.webp",
+      "published": true
+    }
+  ],
+  "lastUpdated": "2026-12-08"
 }
