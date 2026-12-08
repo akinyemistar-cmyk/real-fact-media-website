@@ -513,11 +513,11 @@ footer p {
     <a href="#live">Live Broadcast</a>
     <a href="#contact">Contact</a>
 </nav>
-
 <div class="breaking">
     <span class="breaking-label">BREAKING NEWS</span>
-    <marquee scrollamount="5">
-        REAL FACT MEDIA | Bringing You Closer to the Truth.
+
+    <marquee id="online-breaking-news" scrollamount="5">
+        Loading latest headlines from Real Fact Media...
     </marquee>
 </div>
 
@@ -1134,18 +1134,9 @@ loadNews();
 setInterval(loadNews, 5 * 60 * 1000);
 
 </script>
-    
-<!-- BOTTOM BREAKING NEWS -->
-<section class="breaking-news">
-    <div class="breaking-label">BREAKING NEWS</div>
 
-    <marquee id="online-breaking-news"
-        behavior="scroll"
-        direction="left"
-        scrollamount="6">
-        Loading latest headlines from Real Fact Media...
-    </marquee>
-</section>
+
+        
     <script>
 async function loadOnlineBreakingNews() {
     const ticker = document.getElementById("online-breaking-news");
