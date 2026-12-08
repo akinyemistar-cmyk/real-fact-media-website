@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "title": "(BREAKING) 2027: Obi, Kwankwaso unveil manifesto, pledge one-term",
+      "summary": "Peter Obi and Rabiu Kwankwaso unveil the NDC manifesto for 2027, pledging a single four-year term focused on unity, security and production. Read More: https://punchng.com/breaking-2027-obi-kwankwaso-unveil-manifesto-pledge-one-term/",
+      "link": "https://punchng.com/breaking-2027-obi-kwankwaso-unveil-manifesto-pledge-one-term/?utm_source=rss.punchng.com&utm_medium=web",
+      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
+      "source": "Punch Newspapers",
+      "category": "Nigeria News",
+      "publishedAt": "Tue, 08 Dec 2026 13:29:38 +0000"
+    },
+    {
       "title": "Tinubu to sign state police bill Tuesday",
       "summary": "President Tinubu is expected to sign the state police bill into law on Tuesday at the Presidential Villa, Abuja, creating a constitutional path for state p Read More: https://punchng.com/tinubu-to-sign-state-police-bill-tuesday/",
       "link": "https://punchng.com/tinubu-to-sign-state-police-bill-tuesday/?utm_source=rss.punchng.com&utm_medium=web",
@@ -260,15 +269,6 @@
       "source": "Punch Newspapers",
       "category": "Nigeria News",
       "publishedAt": "Tue, 08 Dec 2026 09:56:49 +0000"
-    },
-    {
-      "title": "US govt plane stops in Moscow for second time in three days",
-      "summary": "A US government plane landed in Moscow for the second time in three days, Russian media reported, fuelling speculation of a possible high-level visit. Read More: https://punchng.com/us-govt-plane-stops-in-moscow-for-second-time-in-three-days/",
-      "link": "https://punchng.com/us-govt-plane-stops-in-moscow-for-second-time-in-three-days/?utm_source=rss.punchng.com&utm_medium=web",
-      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
-      "source": "Punch Newspapers",
-      "category": "Nigeria News",
-      "publishedAt": "Tue, 08 Dec 2026 09:45:54 +0000"
     },
     {
       "title": "Only 12% of surveyed African countries implement WHO infection prevention guidelines nationwide – WHO",
@@ -541,6 +541,6 @@
       "publishedAt": "Mon, 07 Dec 2026 17:16:57 GMT"
     }
   ],
-  "lastUpdated": "2026-12-08T12:31:47.226208+00:00",
+  "lastUpdated": "2026-12-08T12:33:42.673546+00:00",
   "sourcesChecked": 5
 }
