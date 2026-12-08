@@ -1020,19 +1020,7 @@ function renderLatestNews(published) {
         const card = document.createElement("div");
         card.className = "article";
 
-        if (article.image) {
-
-            const image = document.createElement("img");
-
-            image.src = getImageUrl(article.image);
-            image.alt = getText(article.title);
-
-            image.onerror = function() {
-                this.style.display = "none";
-            };
-
-            card.appendChild(image);
-        }
+        
 
         const title = document.createElement("h3");
         title.textContent = getText(article.title);
