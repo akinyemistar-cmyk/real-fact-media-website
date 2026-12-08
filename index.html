@@ -1212,66 +1212,8 @@ loadOnlineBreakingNews();
 
 setInterval(loadOnlineBreakingNews, 30 * 60 * 1000);
     </script>
-    <script>
+<script>
 async function loadOnlineHeadlines() {
-    const container = document.getElementById("online-headlines");
-/* LOAD ONLINE HEADLINES - SIMPLE TEXT LIST */
-
-async function loadOnlineHeadlines() {
-
-const container = document.getElementById("online-headlines");
-
-if (!container) return;
-
-try {
-
-    const response = await fetch(
-        "online-news.json?t=" + Date.now(),
-        { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-        throw new Error("News file not found");
-    }
-
-    const data = await response.json();
-    const articles = data.articles || [];
-
-    container.innerHTML = "";
-
-    articles.slice(0, 12).forEach(article => {
-
-        const headline = document.createElement("p");
-        headline.className = "online-headline";
-
-        const link = document.createElement("a");
-
-        link.textContent = article.title;
-        link.href = article.link;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        headline.appendChild(link);
-        container.appendChild(headline);
-
-    });
-
-    if (articles.length === 0) {
-        container.textContent = "No new headlines available.";
-    }
-
-} catch (error) {
-
-    container.textContent =
-        "Headlines could not be loaded. Please try again.";
-
-    console.error(error);
-}
-
-}
-
-loadOnlineHeadlines();
-    async function loadOnlineHeadlines() {
 
     const container = document.getElementById("online-headlines");
 
@@ -1317,6 +1259,7 @@ loadOnlineHeadlines();
     } catch (error) {
 
         container.textContent = "Headlines could not be loaded.";
+
         console.error(error);
     }
 }
@@ -1324,6 +1267,6 @@ loadOnlineHeadlines();
 loadOnlineHeadlines();
 
 setInterval(loadOnlineHeadlines, 30 * 60 * 1000);
-    </script>
+</script>
 </body>
    </html>
