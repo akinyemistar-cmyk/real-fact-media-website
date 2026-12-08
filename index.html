@@ -566,6 +566,19 @@ footer p {
 
     </div>
 </section>
+    <!-- LATEST ONLINE HEADLINES -->
+<section class="top-stories">
+
+    <div class="top-stories-heading">
+        <h2>LATEST HEADLINES</h2>
+        <span>AROUND THE WORLD</span>
+    </div>
+
+    <div id="online-headlines">
+        Loading latest headlines...
+    </div>
+
+</section>
 
 <!-- MEDIA HUB -->
 
@@ -1173,6 +1186,73 @@ async function loadOnlineBreakingNews() {
 loadOnlineBreakingNews();
 
 setInterval(loadOnlineBreakingNews, 30 * 60 * 1000);
+    </script>
+    <script>
+async function loadOnlineHeadlines() {
+    const container = document.getElementById("online-headlines");
+
+    if (!container) return;
+
+    try {
+        const response = await fetch("online-news.json?t=" + Date.now());
+
+        if (!response.ok) {
+            throw new Error("Could not load headlines");
+        }
+
+        const data = await response.json();
+        const articles = data.articles || [];
+
+        container.innerHTML = "";
+
+        articles.slice(0, 12).forEach(article => {
+
+            const card = document.createElement("div");
+            card.style.padding = "15px";
+            card.style.marginBottom = "15px";
+            card.style.borderBottom = "1px solid #ccc";
+
+            const category = document.createElement("small");
+            category.textContent = article.category || "LATEST NEWS";
+
+            const title = document.createElement("h3");
+            title.textContent = article.title || "Untitled story";
+
+            const summary = document.createElement("p");
+            summary.textContent = article.summary || "";
+
+            const source = document.createElement("small");
+            source.textContent = "Source: " + (article.source || "News publisher");
+
+            const link = document.createElement("a");
+            link.textContent = "READ FULL STORY";
+            link.href = article.link || "#";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            card.appendChild(category);
+            card.appendChild(title);
+            card.appendChild(summary);
+            card.appendChild(source);
+            card.appendChild(document.createElement("br"));
+            card.appendChild(link);
+
+            container.appendChild(card);
+        });
+
+        if (articles.length === 0) {
+            container.textContent = "No new headlines available.";
+        }
+
+    } catch (error) {
+        container.textContent = "Headlines could not be loaded. Please try again.";
+        console.error(error);
+    }
+}
+
+loadOnlineHeadlines();
+
+setInterval(loadOnlineHeadlines, 30 * 60 * 1000);
     </script>
 </body>
    </html>
