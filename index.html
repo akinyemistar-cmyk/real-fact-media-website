@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-   <meta name="google-site-verification" content="4jEdEDTx2Fm28dueh5YdKRlqa_4JtakgHwKXPwz8Uj8" />
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="google-site-verification" content="4jEdEDTx2Fm28dueh5YdKRlqa_4JtakgHwKXPwz8Uj8">
+
+<meta name="description" content="Real Fact Media brings you credible Nigerian news, world news, politics, business, entertainment and investigative journalism.">
+
 <title>Real Fact Media | Truth Without Compromise</title>
 
 <style>
@@ -13,36 +17,67 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    color: #222;
-    line-height: 1.6;
+html {
+    scroll-behavior: smooth;
 }
 
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f3f6;
+    color: #20252b;
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
     background: #101820;
     color: white;
-    padding: 25px 15px;
+    padding: 30px 15px;
     text-align: center;
+    border-bottom: 4px solid #f5c518;
 }
 
 header h1 {
     color: #f5c518;
-    font-size: 32px;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
 }
+
+header p {
+    color: white;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* NAVIGATION */
 
 nav {
     background: #c8102e;
-    padding: 15px;
+    padding: 15px 10px;
     text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 8px;
+    padding: 8px 12px;
     font-weight: bold;
+    font-size: 14px;
+    border-radius: 4px;
 }
+
+nav a:hover {
+    background: #101820;
+    color: #f5c518;
+}
+
+/* BREAKING NEWS */
 
 .breaking {
     background: #c8102e;
@@ -67,42 +102,67 @@ nav a {
     color: white;
 }
 
+/* MAIN CONTAINER */
+
 .container {
-    padding: 20px;
-    max-width: 1100px;
+    padding: 25px 18px;
+    max-width: 1200px;
     margin: auto;
 }
 
+/* HERO */
+
 .hero {
-    background: #101820;
+    background: linear-gradient(135deg, #101820, #25394d);
     color: white;
-    padding: 55px 20px;
+    padding: 75px 25px;
     text-align: center;
-    margin-bottom: 25px;
+    margin: 30px auto;
+    border-radius: 8px;
+    border-bottom: 5px solid #f5c518;
+    max-width: 1200px;
 }
 
 .hero h2 {
-    font-size: 30px;
+    font-size: clamp(27px, 5vw, 40px);
     margin-bottom: 15px;
+    line-height: 1.3;
 }
 
-.section-title {
-    border-left: 5px solid #c8102e;
-    padding-left: 10px;
-    margin: 25px 0;
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
 }
+
+/* SECTION HEADINGS */
+
+.section-title {
+    border-left: 6px solid #c8102e;
+    padding-left: 14px;
+    margin: 35px auto 22px;
+    max-width: 1200px;
+    font-size: 25px;
+    color: #101820;
+    font-weight: 800;
+}
+
+/* NEWS GRID */
 
 .news-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 10px;
 }
 
 .card {
     background: white;
-    padding: 20px;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px #ddd;
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
 }
 
 .card h3 {
@@ -112,81 +172,54 @@ nav a {
 
 .article {
     background: white;
-    padding: 20px;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px #ddd;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-bottom: 3px solid #e2e5e9;
+    overflow: hidden;
 }
 
 .article h3 {
-    color: #c8102e;
-    margin: 10px 0;
+    color: #101820;
+    font-size: 21px;
+    margin: 12px 0;
 }
 
-html { scroll-behavior: smooth; }
-
-body { font-family: Arial, Helvetica, sans-serif; background: #f1f3f6; color: #20252b; line-height: 1.7; }
-
-header { background: #101820; color: white; padding: 30px 15px; text-align: center; border-bottom: 4px solid #f5c518; }
-
-header h1 { color: #f5c518; font-size: clamp(27px, 5vw, 42px); font-weight: 900; letter-spacing: 1.5px; }
-
-header p { color: #ffffff; font-size: 14px; margin-top: 5px; }
-
-nav { background: #c8102e; padding: 15px 10px; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-
-nav a { color: white; text-decoration: none; padding: 8px 12px; font-weight: bold; font-size: 14px; border-radius: 4px; transition: 0.3s; }
-
-nav a:hover { background: #101820; color: #f5c518; }
-
-.breaking { background: #c8102e; color: white; padding: 12px; font-weight: bold; display: flex; align-items: center; gap: 15px; overflow: hidden; }
-
-.breaking-label { background: #101820; color: #f5c518; padding: 8px 12px; white-space: nowrap; }
-
-.breaking marquee { flex: 1; color: white; }
-
-.container { padding: 25px 18px; max-width: 1200px; margin: auto; }
-
-.hero { background: linear-gradient(135deg, #101820, #25394d); color: white; padding: 75px 25px; text-align: center; margin-bottom: 35px; border-radius: 8px; border-bottom: 5px solid #f5c518; }
-
-.hero h2 { font-size: clamp(27px, 5vw, 40px); margin-bottom: 15px; line-height: 1.3f; }
-
-.hero p { max-width: 750px; margin: auto; font-size: 17px; }
-
-.section-title { border-left: 6px solid #c8102e; padding-left: 14px; margin: 35px 0 22px; font-size: 25px; color: #101820; font-weight: 800; }
-
-.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
-
-.card { background: white; padding: 22px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; }
-
-.card:hover { transform: translateY(-4px); box-shadow: 0 7px 18px rgba(0,0,0,0.12); }
-
-.card h3 { margin-bottom: 12px; color: #c8102e; }
-
-.article { background: white; padding: 22px; margin-bottom: 22px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); border-bottom: 3px solid #e2e5e9; }
-
-.article h3 { color: #101820; font-size: 21px; margin: 12px 0; }
-
-.article small { color: #777; font-size: 13px; }
-
-.article p { margin-top: 12px; }
-
-.article button { margin-top: 15px; padding: 12px 20px; background: #c8102e; color: white; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; }
-
-.article button:hover { background: #101820; }
-
-.article img { width: 100%; height: auto; margin-top: 15px; border-radius: 7px; }
-
-.article-body { margin-top: 18px; white-space: pre-wrap; }
-
-footer { background: #101820; color: white; text-align: center; padding: 40px 15px; margin-top: 50px; border-top: 4px solid #f5c518; }
-
-footer p { margin: 7px 0; }
-
-@media (max-width: 600px) { header { padding: 23px 10px; }
-
-nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .container { padding: 15px 12px; } .hero { padding: 45px 15px; } .hero p { font-size: 15px; } .section-title { font-size: 21px; } .article { padding: 16px; } 
-
+.article small {
+    color: #777;
+    font-size: 13px;
 }
+
+.article p {
+    margin-top: 12px;
+}
+
+.article button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #c8102e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.article button:hover {
+    background: #101820;
+}
+
+.article img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-top: 15px;
+    border-radius: 7px;
+}
+
+/* TOP STORIES */
+
 .top-stories {
     max-width: 1200px;
     margin: 30px auto;
@@ -236,13 +269,19 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
     overflow: hidden;
 }
 
-.featured-image span {
-    position: relative;
-    z-index: 1;
+.featured-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .featured-image span {
+    position: relative;
+    z-index: 1;
     background: #c8102e;
+    color: white;
     padding: 9px 15px;
     font-weight: bold;
 }
@@ -279,29 +318,28 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
 .side-story {
     background: #101820;
     color: white;
-    padding: 25px;
+    padding: 20px;
     border-radius: 8px;
+    overflow: hidden;
 }
 
 .side-story h3 {
     margin-top: 12px;
 }
 
-@media (max-width: 700px) {
-    .top-stories-content {
-        grid-template-columns: 1fr;
-    }
+.side-story-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
 
-    .featured-image {
-        min-height: 200px;
-    }
+/* MEDIA HUB */
 
-    .featured-text h2 {
-        font-size: 23px;
-    }
-    } .media-hub {
+.media-hub {
     padding: 40px 20px;
-    background: #ffffff;
+    background: white;
     text-align: center;
 }
 
@@ -315,7 +353,8 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
-    margin-top: 30px;
+    margin: 30px auto 0;
+    max-width: 1200px;
 }
 
 .media-card {
@@ -346,510 +385,447 @@ nav { gap: 4px; padding: 10px 5px; } nav a { padding: 8px; font-size: 12px; } .c
     padding: 12px 18px;
     border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
+}
+
+.radio-status {
+    margin-top: 15px;
+    color: #f5c518;
+    font-weight: bold;
+}
+
+/* CATEGORY STORIES */
+
+.category-story {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.category-story h4 {
+    color: #101820;
+    margin-bottom: 7px;
+}
+
+.category-story a {
+    display: inline-block;
+    color: #c8102e;
+    font-weight: bold;
+    margin-top: 8px;
+    text-decoration: none;
+}
+
+/* ABOUT */
+
+#contact {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101820;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+    margin-top: 50px;
+    border-top: 4px solid #f5c518;
+}
+
+footer p {
+    margin: 7px 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    header {
+        padding: 23px 10px;
+    }
+
+    nav {
+        gap: 4px;
+        padding: 10px 5px;
+    }
+
+    nav a {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+        margin: 20px 10px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 21px;
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .top-stories-content {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+        min-height: 200px;
+    }
+
+    .featured-text h2 {
+        font-size: 23px;
+    }
+
+    .top-stories-heading h2 {
+        font-size: 21px;
+    }
+
+    .top-stories-heading span {
+        font-size: 12px;
+    }
 }
 </style>
-</head>
-
-
 </head>
 
 <body>
 
 <header>
-<h1>REAL FACT MEDIA</h1>
-<p>Truth Without Compromise | Journalism for the People</p>
+    <h1>REAL FACT MEDIA</h1>
+    <p>Truth Without Compromise | Journalism for the People</p>
 </header>
 
 <nav>
-<a href="#">Home</a>
-<a href="#politics">Politics</a>
-<a href="#nigeria">Nigeria</a>
-<a href="#business">Business</a>
-<a href="#world">World</a>
-<a href="#radio">Radio</a>
-<a href="#">Fashion Empire</a>
-<a href="#movies">Movies</a>
-<a href="#documentaries">Documentaries</a>
-<a href="#podcasts">Podcasts</a>
-<a href="#live">Live Broadcast</a>
-<a href="#contact">Contact</a>
+    <a href="#">Home</a>
+    <a href="#politics">Politics</a>
+    <a href="#nigeria">Nigeria</a>
+    <a href="#business">Business</a>
+    <a href="#world">World</a>
+    <a href="#radio">Radio</a>
+    <a href="#">Fashion Empire</a>
+    <a href="#movies">Movies</a>
+    <a href="#documentaries">Documentaries</a>
+    <a href="#podcasts">Podcasts</a>
+    <a href="#live">Live Broadcast</a>
+    <a href="#contact">Contact</a>
 </nav>
 
 <div class="breaking">
-<span class="breaking-label">BREAKING NEWS</span>
-<marquee scrollamount="5">
-REAL FACT MEDIA | Bringing You Closer to the Truth.
-</marquee>
+    <span class="breaking-label">BREAKING NEWS</span>
+    <marquee scrollamount="5">
+        REAL FACT MEDIA | Bringing You Closer to the Truth.
+    </marquee>
 </div>
+
+<!-- TOP STORIES -->
+
 <section class="top-stories">
+
     <div class="top-stories-heading">
         <h2>TOP STORIES</h2>
         <span>REAL FACT MEDIA</span>
     </div>
-<div class="top-stories-content">
-    <div class="featured-story">
-        <div class="featured-image">
-            <img id="featured-image" alt="Top Story" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
 
-<span>TOP STORY</span>
+    <div class="top-stories-content">
+
+        <div class="featured-story">
+
+            <div class="featured-image">
+                <img id="featured-image" alt="Top Story" style="display:none;">
+                <span>TOP STORY</span>
+            </div>
+
+            <div class="featured-text">
+                <small>EDITOR'S PICK</small>
+                <h2 id="featured-title">Latest News from Nigeria</h2>
+                <p id="featured-summary">
+                    Stay informed with credible reporting and important stories.
+                </p>
+                <a id="featured-link" href="#latest-news">READ TOP STORY</a>
+            </div>
+
         </div>
-        <div class="featured-text">
-            <small>EDITOR'S PICK</small>
-            <h2 id="featured-title">Latest News from Nigeria</h2>
-            <p id="featured-summary">Stay informed with credible reporting and important stories.</p>
-            <a id="featured-link" href="#latest-news">READ TOP STORY</a>
+
+        <div class="side-stories">
+
+            <div class="side-story">
+                <span>POLITICS</span>
+                <h3>More stories coming soon</h3>
+            </div>
+
+            <div class="side-story">
+                <span>BUSINESS</span>
+                <h3>More stories coming soon</h3>
+            </div>
+
         </div>
+
     </div>
-    <div class="side-stories">
-        <div class="side-story">
-            <span>POLITICS</span>
-            <h3>More stories coming soon</h3>
-        </div>
-        <div class="side-story">
-            <span>BUSINESS</span>
-            <h3>More stories coming soon</h3>
-        </div>
-    </div>
-</div>
-</section> <section class="media-hub" id="media-hub">
+</section>
+
+<!-- MEDIA HUB -->
+
+<section class="media-hub" id="media-hub">
+
     <h2>EXPLORE REAL FACT MEDIA</h2>
     <p>Your home for news, entertainment and information.</p>
 
     <div class="media-grid">
 
         <div class="media-card" id="radio">
-    <h3>📻 Real Fact Radio</h3>
-    <p>News, music, interviews and live discussions.</p>
+            <h3>📻 Real Fact Radio</h3>
+            <p>News, music, interviews and live discussions.</p>
 
-    <div class="radio-status">
-        🔴 RADIO PLAYER
-    </div>
+            <div class="radio-status">🔴 RADIO PLAYER</div>
 
-    <audio id="radio-player" controls style="width:100%; margin:15px 0;">
-        Your browser does not support audio streaming.
-    </audio>
+            <audio id="radio-player" controls style="width:100%; margin:15px 0;">
+                Your browser does not support audio streaming.
+            </audio>
 
-    <p>REAL FACT RADIO – Broadcasting Truth.</p>
-</div>
+            <p>REAL FACT RADIO – Broadcasting Truth.</p>
+        </div>
+
         <div class="media-card" id="movies">
             <h3>🎬 Real Fact Movies</h3>
             <p>Discover African movies and entertainment.</p>
-            <button>Explore Movies</button>
+            <button type="button">Explore Movies</button>
         </div>
 
         <div class="media-card" id="documentaries">
             <h3>🎥 Documentaries</h3>
             <p>Discover stories, history and investigative reports.</p>
-            <button>Watch Documentaries</button>
+            <button type="button">Watch Documentaries</button>
         </div>
 
         <div class="media-card" id="podcasts">
             <h3>🎙️ Real Fact Podcasts</h3>
             <p>Listen to conversations that matter.</p>
-            <button>Listen to Podcasts</button>
+            <button type="button">Listen to Podcasts</button>
         </div>
 
         <div class="media-card" id="live">
             <h3>📡 Real Fact Live</h3>
             <p>Watch live reports, interviews and events.</p>
-            <button>Watch Live</button>
+            <button type="button">Watch Live</button>
         </div>
 
     </div>
 </section>
+
+<!-- WELCOME -->
+
 <section class="hero">
-<h2>Welcome to Real Fact Media</h2>
-<p>Your trusted source for credible news, investigative journalism and public affairs.</p>
+    <h2>Welcome to Real Fact Media</h2>
+    <p>
+        Your trusted source for credible news, investigative journalism
+        and public affairs.
+    </p>
 </section>
+
+<!-- LATEST NEWS -->
 
 <h2 class="section-title">Latest News</h2>
 
 <div class="news-grid" id="latest-news">
-<p>Loading latest news...</p>
+    <p>Loading latest news...</p>
 </div>
+
+<!-- NEWS CATEGORIES -->
 
 <h2 class="section-title">Our News Categories</h2>
 
 <div class="news-grid">
 
-<div class="card" id="politics">
-<h3>Politics</h3>
-<p>Stay informed about Nigerian politics, governance, elections and democracy.</p>
-<div id="politics-news">
-<p>Loading political stories...</p>
-</div>
+    <div class="card" id="politics">
+        <h3>Politics</h3>
+        <p>Stay informed about Nigerian politics, governance, elections and democracy.</p>
+        <div id="politics-news">Loading political stories...</div>
+    </div>
+
+    <div class="card" id="nigeria">
+        <h3>Nigeria News</h3>
+        <p>Breaking news, national developments and stories from across Nigeria.</p>
+        <div id="nigeria-news">Loading Nigerian stories...</div>
+    </div>
+
+    <div class="card" id="business">
+        <h3>Business & Economy</h3>
+        <p>Updates on markets, finance, business and economic policies.</p>
+        <div id="business-news">Loading business stories...</div>
+    </div>
+
+    <div class="card" id="world">
+        <h3>World News</h3>
+        <p>International news and global developments.</p>
+        <div id="world-news">Loading world news...</div>
+    </div>
+
+    <div class="card" id="investigations">
+        <h3>Investigations</h3>
+        <p>In-depth reporting, accountability journalism and public interest stories.</p>
+        <div id="investigations-news">Loading investigation stories...</div>
+    </div>
+
+    <div class="card" id="entertainment">
+        <h3>Entertainment & Sports</h3>
+        <p>Latest entertainment, celebrity and sporting developments.</p>
+        <div id="entertainment-news">Loading entertainment stories...</div>
+    </div>
+
 </div>
 
-<div class="card" id="nigeria">
-<h3>Nigeria News</h3>
-<p>Breaking news, national developments and stories from across Nigeria.</p>
-<div id="nigeria-news">
-<p>Loading Nigerian stories...</p>
-</div>
-</div>
+<!-- ABOUT -->
 
-<div class="card" id="business">
-<h3>Business & Economy</h3>
-<p>Updates on markets, finance, business and economic policies.</p>
-<div id="business-news">
-<p>Loading business stories...</p>
-</div>
-</div>
-<div class="card" id="world">
-<h3>World News</h3>
-<p>International news and global developments.</p>
-<div id="world-news">
-<p>Loading world news...</p>
-</div>
-</div>
-
-<div class="card" id="investigations">
-<h3>Investigations</h3>
-<p>In-depth reporting, accountability journalism and public interest stories.</p>
-<div id="investigations-news">
-<p>Loading investigation stories...</p>
-</div>
-</div>
-
-<div class="card" id="entertainment">
-<h3>Entertainment & Sports</h3>
-<p>Latest entertainment, celebrity and sporting developments.</p>
-<div id="entertainment-news">
-<p>Loading entertainment stories...</p>
-</div>
-</div>
 <section id="contact">
-<h2 class="section-title">About Real Fact Media</h2>
 
-<p>Real Fact Media is an independent digital media organisation committed to truth, accountability, transparency and responsible journalism.</p>
+    <h2 class="section-title">About Real Fact Media</h2>
 
-<br>
+    <p>
+        Real Fact Media is an independent digital media organisation
+        committed to truth, accountability, transparency and
+        responsible journalism.
+    </p>
 
-<p><strong>Founder & CEO:</strong> Akinyemi Ibikunle Oluwalopeye</p>
-<p><strong>Headquarters:</strong> Akure, Ondo State, Nigeria</p>
+    <br>
+
+    <p><strong>Founder & CEO:</strong> Akinyemi Ibikunle Oluwalopeye</p>
+    <p><strong>Headquarters:</strong> Akure, Ondo State, Nigeria</p>
+
 </section>
 
-
+<!-- FOOTER -->
 
 <footer>
-<h3>REAL FACT MEDIA</h3>
-<p>Truth Without Compromise.</p>
-<p>© 2026 Real Fact Media. All Rights Reserved.</p>
+    <h3>REAL FACT MEDIA</h3>
+    <p>Truth Without Compromise.</p>
+    <p>© 2026 Real Fact Media. All Rights Reserved.</p>
 </footer>
 
+<!-- NEWS LOADING SYSTEM -->
 
 <script>
-const repository = "https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website";
 
 function getText(value) {
+
     if (typeof value === "string") {
         return value.replace(/<[^>]*>/g, " ").trim();
     }
+
     if (Array.isArray(value)) {
-        return value.map(getText).filter(Boolean).join("\n");
+        return value.map(getText).filter(Boolean).join(" ");
     }
+
     if (value && typeof value === "object") {
-        return Object.values(value).map(getText).filter(Boolean).join("\n");
+        return Object.values(value).map(getText).filter(Boolean).join(" ");
     }
+
     return "";
 }
 
+
 function getImageUrl(path) {
+
     if (!path) return "";
-    return new URL(path.replace(/^\/+/, ""), window.location.href).href;
-}
-
-async function loadNews() {
-    const container = document.getElementById("latest-news");
-
-    if (!container) return;
-
-    const sideStories = document.querySelectorAll(".side-story");
 
     try {
-
-
-      
-
-
-   
-
-
-
-       
-
-        container.innerHTML = "";
-
-        if (published.length === 0) {
-            container.textContent = "No published news articles yet.";
-            return;
-        }
-
-        const politicsContainer = document.getElementById("politics-news");
-
-if (politicsContainer) {
-    const politicsArticles = published.filter(article =>
-        getText(article.category).toLowerCase().includes("politic")
-    );
-
-    politicsContainer.innerHTML = "";
-
-    if (politicsArticles.length === 0) {
-        politicsContainer.textContent = "No political stories published yet.";
-    } else {
-        politicsArticles.forEach(article => {
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
-
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" + encodeURIComponent(article.filename);
-
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-            politicsContainer.appendChild(story);
-        });
-    }
-}
-
-const nigeriaContainer = document.getElementById("nigeria-news");
-
-if (nigeriaContainer) {
-    const nigeriaArticles = published.filter(article =>
-        getText(article.category).toLowerCase().includes("nigeria")
-    );
-
-    nigeriaContainer.innerHTML = "";
-
-    if (nigeriaArticles.length === 0) {
-        nigeriaContainer.textContent = "No Nigerian stories published yet.";
-    } else {
-        nigeriaArticles.forEach(article => {
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
-
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" + encodeURIComponent(article.filename);
-
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-            nigeriaContainer.appendChild(story);
-        });
-    }
-       }
-    
-   const businessContainer = document.getElementById("business-news");
-
-if (businessContainer) {
-    const businessArticles = published.filter(article =>
-        getText(article.category).toLowerCase().includes("business")
-    );
-
-    businessContainer.innerHTML = "";
-
-    if (businessArticles.length === 0) {
-        businessContainer.textContent = "No business stories published yet.";
-    } else {
-        businessArticles.forEach(article => {
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
-
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" + encodeURIComponent(article.filename);
-
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-            businessContainer.appendChild(story);
-        });
-    }
-}
-
-const worldContainer = document.getElementById("world-news");
-
-if (worldContainer) {
-    const worldArticles = published.filter(article =>
-        getText(article.category).toLowerCase().includes("world")
-    );
-
-    worldContainer.innerHTML = "";
-
-    if (worldArticles.length === 0) {
-        worldContainer.textContent = "No world news stories published yet.";
-    } else {
-        worldArticles.forEach(article => {
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
-
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" + encodeURIComponent(article.filename);
-
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-           worldContainer.appendChild(story);
-        });
-    }
-} 
-       const investigationsContainer = document.getElementById("investigations-news");
-
-if (investigationsContainer) {
-    const investigationArticles = published.filter(article =>
-        getText(article.category).toLowerCase().includes("investigation")
-    );
-async function loadNews() {
-    const container = document.getElementById("latest-news");
-
-    if (!container) return;
-
-    const sideStories = document.querySelectorAll(".side-story");
-
-    const NEWS_URL = new URL("news.json", document.baseURI);
-
-    let published = [];
-
-    try {
-        const response = await fetch(
-            NEWS_URL.href + "?t=" + Date.now(),
-            { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-            throw new Error("News loading failed: " + response.status);
-        }
-
-        const data = await response.json();
-
-        published = (data.articles || [])
-            .filter(article =>
-                article &&
-                article.filename &&
-                (article.published === true ||
-                 article.published === "true")
-            );
-
-        published.sort((a, b) =>
-            new Date(b.date || 0) - new Date(a.date || 0)
-        );
-
-        // Remove duplicate titles
-        const seen = new Set();
-
-        published = published.filter(article => {
-            const title = getText(article.title)
-                .trim()
-                .toLowerCase();
-
-            if (!title || seen.has(title)) return false;
-
-            seen.add(title);
-            return true;
-        });
-
-        // Save a backup
-        localStorage.setItem(
-            "realFactNewsBackup",
-            JSON.stringify(published)
-        );
-
+        return new URL(
+            String(path).replace(/^\/+/, ""),
+            window.location.href
+        ).href;
     } catch (error) {
-
-        console.error("Real Fact Media News Error:", error);
-
-        const backup = localStorage.getItem("realFactNewsBackup");
-
-        if (backup) {
-            published = JSON.parse(backup);
-        } else {
-            container.textContent =
-                "News temporarily unavailable. Please try again.";
-            return;
-        }
+        return "";
     }
+}
 
-    container.innerHTML = "";
 
-    if (published.length === 0) {
-        container.textContent = "No published news articles yet.";
+function articleLink(article) {
+
+    return "article.html?file=" +
+        encodeURIComponent(article.filename);
+}
+
+
+/* DISPLAY CATEGORY STORIES */
+
+function renderCategory(sectionId, articles) {
+
+    const section = document.getElementById(sectionId);
+
+    if (!section) return;
+
+    section.innerHTML = "";
+
+    if (articles.length === 0) {
+        section.textContent = "No stories published yet.";
         return;
     }
 
-    // Display category stories
-    const categories = {
-        "politics-news": "politic",
-        "nigeria-news": "nigeria",
-        "business-news": "business",
-        "world-news": "world",
-        "investigations-news": "investigation",
-        "entertainment-news": "entertainment"
-    };
+    articles.forEach(article => {
 
-    Object.entries(categories).forEach(([id, keyword]) => {
+        const story = document.createElement("div");
+        story.className = "category-story";
 
-        const section = document.getElementById(id);
+        const title = document.createElement("h4");
+        title.textContent = getText(article.title);
 
-        if (!section) return;
+        const summary = document.createElement("p");
+        summary.textContent = getText(article.summary);
 
-        const articles = published.filter(article =>
-            getText(article.category)
-                .toLowerCase()
-                .includes(keyword)
-        );
+        const link = document.createElement("a");
+        link.textContent = "Read Full Story";
+        link.href = articleLink(article);
 
-        section.innerHTML = "";
+        story.appendChild(title);
+        story.appendChild(summary);
+        story.appendChild(link);
 
-        if (articles.length === 0) {
-            section.textContent =
-                "No " + keyword + " stories published yet.";
-            return;
-        }
-
-        articles.forEach(article => {
-
-            const story = document.createElement("div");
-            const title = document.createElement("h4");
-            const summary = document.createElement("p");
-            const link = document.createElement("a");
-
-            title.textContent = getText(article.title);
-            summary.textContent = getText(article.summary);
-
-            link.textContent = "Read Full Story";
-            link.href = "article.html?file=" +
-                encodeURIComponent(article.filename);
-
-            story.appendChild(title);
-            story.appendChild(summary);
-            story.appendChild(link);
-
-            section.appendChild(story);
-        });
+        section.appendChild(story);
     });
+}
 
-    // Featured Top Story
-    const featured = published[0];
+
+/* DISPLAY TOP STORIES */
+
+function renderTopStories(published) {
 
     const featuredTitle = document.getElementById("featured-title");
     const featuredSummary = document.getElementById("featured-summary");
     const featuredImage = document.getElementById("featured-image");
     const featuredLink = document.getElementById("featured-link");
+
+    const sideStories = document.querySelectorAll(".side-story");
+
+    const featured = published[0];
+
+    if (!featured) {
+
+        if (featuredTitle) {
+            featuredTitle.textContent = "No Top Stories Yet";
+        }
+
+        if (featuredSummary) {
+            featuredSummary.textContent =
+                "Our latest stories will appear here.";
+        }
+
+        if (featuredImage) {
+            featuredImage.style.display = "none";
+        }
+
+        if (featuredLink) {
+            featuredLink.style.display = "none";
+        }
+
+        sideStories.forEach(box => {
+            box.style.display = "none";
+        });
+
+        return;
+    }
 
     if (featuredTitle) {
         featuredTitle.textContent = getText(featured.title);
@@ -859,21 +835,30 @@ async function loadNews() {
         featuredSummary.textContent = getText(featured.summary);
     }
 
+    if (featuredLink) {
+        featuredLink.href = articleLink(featured);
+        featuredLink.style.display = "inline-block";
+    }
+
     if (featuredImage) {
+
         if (featured.image) {
+
             featuredImage.src = getImageUrl(featured.image);
             featuredImage.style.display = "block";
+
+            featuredImage.onerror = function() {
+                this.style.display = "none";
+            };
+
         } else {
             featuredImage.style.display = "none";
         }
     }
 
-    if (featuredLink) {
-        featuredLink.href = "article.html?file=" +
-            encodeURIComponent(featured.filename);
-    }
 
-    // Side Stories
+    /* SIDE STORIES */
+
     sideStories.forEach((box, index) => {
 
         const article = published[index + 1];
@@ -905,8 +890,7 @@ async function loadNews() {
         }
 
         link.textContent = "READ STORY";
-        link.href = "article.html?file=" +
-            encodeURIComponent(article.filename);
+        link.href = articleLink(article);
 
         let image = box.querySelector(".side-story-image");
 
@@ -920,13 +904,35 @@ async function loadNews() {
 
             image.src = getImageUrl(article.image);
             image.alt = getText(article.title);
-            image.style.width = "100%";
-            image.style.height = "160px";
-            image.style.objectFit = "cover";
-        }
-    });
 
-    // Latest News
+            image.onerror = function() {
+                this.style.display = "none";
+            };
+
+        } else if (image) {
+
+            image.remove();
+        }
+
+    });
+}
+
+
+/* DISPLAY LATEST NEWS */
+
+function renderLatestNews(published) {
+
+    const container = document.getElementById("latest-news");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (published.length === 0) {
+        container.textContent = "No published news articles yet.";
+        return;
+    }
+
     published.forEach(article => {
 
         const card = document.createElement("div");
@@ -939,9 +945,9 @@ async function loadNews() {
             image.src = getImageUrl(article.image);
             image.alt = getText(article.title);
 
-            image.style.width = "100%";
-            image.style.height = "200px";
-            image.style.objectFit = "cover";
+            image.onerror = function() {
+                this.style.display = "none";
+            };
 
             card.appendChild(image);
         }
@@ -956,10 +962,8 @@ async function loadNews() {
 
         button.textContent = "Read Full Story";
 
-        button.onclick = () => {
-            window.location.href =
-                "article.html?file=" +
-                encodeURIComponent(article.filename);
+        button.onclick = function() {
+            window.location.href = articleLink(article);
         };
 
         card.appendChild(title);
@@ -967,19 +971,169 @@ async function loadNews() {
         card.appendChild(button);
 
         container.appendChild(card);
+
     });
 }
 
-// Refresh news every five minutes
+
+/* DISPLAY ALL NEWS */
+
+function renderNews(published) {
+
+    const politics = published.filter(article =>
+        getText(article.category).toLowerCase().includes("politic")
+    );
+
+    const nigeria = published.filter(article =>
+        getText(article.category).toLowerCase().includes("nigeria")
+    );
+
+    const business = published.filter(article =>
+        getText(article.category).toLowerCase().includes("business")
+    );
+
+    const world = published.filter(article =>
+        getText(article.category).toLowerCase().includes("world")
+    );
+
+    const investigations = published.filter(article =>
+        getText(article.category).toLowerCase().includes("investigation")
+    );
+
+    const entertainment = published.filter(article => {
+
+        const category = getText(article.category).toLowerCase();
+
+        return category.includes("entertainment") ||
+               category.includes("sport");
+    });
+
+    renderCategory("politics-news", politics);
+    renderCategory("nigeria-news", nigeria);
+    renderCategory("business-news", business);
+    renderCategory("world-news", world);
+    renderCategory("investigations-news", investigations);
+    renderCategory("entertainment-news", entertainment);
+
+    renderTopStories(published);
+    renderLatestNews(published);
+}
+
+
+/* LOAD NEWS FROM news.json */
+
+async function loadNews() {
+
+    const container = document.getElementById("latest-news");
+
+    if (!container) return;
+
+    try {
+
+        const newsURL = new URL("news.json", document.baseURI);
+
+        const response = await fetch(
+            newsURL.href + "?t=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("News loading failed: " + response.status);
+        }
+
+        const data = await response.json();
+
+        let published = Array.isArray(data.articles)
+            ? data.articles.filter(article =>
+                article &&
+                article.filename &&
+                (
+                    article.published === true ||
+                    article.published === "true"
+                )
+            )
+            : [];
+
+        /* SORT NEWEST FIRST */
+
+        published.sort((a, b) => {
+
+            const dateA = new Date(a.date || 0).getTime() || 0;
+            const dateB = new Date(b.date || 0).getTime() || 0;
+
+            return dateB - dateA;
+        });
+
+        /* REMOVE DUPLICATE TITLES */
+
+        const seen = new Set();
+
+        published = published.filter(article => {
+
+            const title = getText(article.title)
+                .trim()
+                .toLowerCase();
+
+            if (!title || seen.has(title)) {
+                return false;
+            }
+
+            seen.add(title);
+            return true;
+        });
+
+        /* SAVE BACKUP */
+
+        try {
+            localStorage.setItem(
+                "realFactNewsBackup",
+                JSON.stringify(published)
+            );
+        } catch (storageError) {
+            console.warn("Could not save news backup:", storageError);
+        }
+
+        renderNews(published);
+
+    } catch (error) {
+
+        console.error("Real Fact Media News Error:", error);
+
+        /* TRY SAVED NEWS BACKUP */
+
+        try {
+
+            const backup = localStorage.getItem("realFactNewsBackup");
+
+            if (backup) {
+
+                const savedNews = JSON.parse(backup);
+
+                if (Array.isArray(savedNews)) {
+                    renderNews(savedNews);
+                    return;
+                }
+            }
+
+        } catch (backupError) {
+            console.error("News backup could not be loaded:", backupError);
+        }
+
+        container.innerHTML =
+            "<p>News temporarily unavailable. Please try again.</p>";
+    }
+}
+
+
+/* START NEWS SYSTEM */
+
 loadNews();
 
+/* REFRESH EVERY FIVE MINUTES */
+
 setInterval(loadNews, 5 * 60 * 1000);
+
 </script>
-<section class="breaking-news">
-  <div class="breaking-label">BREAKING NEWS</div>
-  <marquee>
-    Welcome to Real Fact Media – Bringing You Credible News, Facts and Stories That Matter.
-  </marquee>
-</section>
+
 </body>
-</html>
+   </html>
