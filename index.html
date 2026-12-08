@@ -567,29 +567,16 @@ async function loadNews() {
     const sideStories = document.querySelectorAll(".side-story");
 
     try {
-        const response = await fetch(repository + "/contents/content/news?ref=main");
 
-        if (!response.ok) {
-            throw new Error("News folder error: " + response.status);
-        }
 
-        const files = await response.json();
+      
 
-        const articles = await Promise.all(
-            files.filter(file =>
-                file.type === "file" && file.name.toLowerCase().endsWith(".json")
-            ).map(async file => {
-                const result = await fetch(file.download_url);
-                if (!result.ok) return null;
-                return { ...(await result.json()), filename: file.name };
-            })
-        );
 
-        const published = articles
-            .filter(article =>
-                article && (article.published === true || article.published === "true")
-            )
-            .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+   
+
+
+
+       
 
         container.innerHTML = "";
 
