@@ -1138,11 +1138,50 @@ setInterval(loadNews, 5 * 60 * 1000);
 <!-- BOTTOM BREAKING NEWS -->
 <section class="breaking-news">
     <div class="breaking-label">BREAKING NEWS</div>
-    <marquee behavior="scroll" direction="left" scrollamount="6">
-        Welcome to Real Fact Media — Truth Without Compromise.
-        Bringing you the latest news, politics, business,
-        entertainment and world updates.
+
+    <marquee id="online-breaking-news"
+        behavior="scroll"
+        direction="left"
+        scrollamount="6">
+        Loading latest headlines from Real Fact Media...
     </marquee>
 </section>
+    <script>
+async function loadOnlineBreakingNews() {
+    const ticker = document.getElementById("online-breaking-news");
+
+    if (!ticker) return;
+
+    try {
+        const response = await fetch("online-news.json?t=" + Date.now());
+
+        if (!response.ok) {
+            throw new Error("News unavailable");
+        }
+
+        const data = await response.json();
+
+        const headlines = data.articles || [];
+
+        if (headlines.length === 0) {
+            ticker.textContent = "Welcome to Real Fact Media — Truth Without Compromise.";
+            return;
+        }
+
+        ticker.textContent = headlines
+            .slice(0, 20)
+            .map(article => article.title)
+            .join("  •  ");
+
+    } catch (error) {
+        ticker.textContent = "Welcome to Real Fact Media — Truth Without Compromise.";
+        console.error(error);
+    }
+}
+
+loadOnlineBreakingNews();
+
+setInterval(loadOnlineBreakingNews, 30 * 60 * 1000);
+    </script>
 </body>
    </html>
