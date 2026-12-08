@@ -1068,29 +1068,48 @@ async function loadNews() {
 
     try {
 
-        const newsURL = new URL("news.json", document.baseURI);
-
         const response = await fetch(
-            newsURL.href + "?t=" + Date.now(),
+    "https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website/contents/content/news?ref=main",
+    { cache: "no-store" }
+);
+
+if (!response.ok) {
+    throw new Error("Could not access PageCMS articles");
+}
+
+const files = await response.json();
+
+const articleFiles = files.filter(file =>
+    file.type === "file" &&
+    file.name.endsWith(".json")
+);
+
+const articles = await Promise.all(
+    articleFiles.map(async file => {
+
+        const articleResponse = await fetch(
+            file.download_url,
             { cache: "no-store" }
         );
 
-        if (!response.ok) {
-            throw new Error("News loading failed: " + response.status);
-        }
+        if (!articleResponse.ok) return null;
 
-        const data = await response.json();
+        const article = await articleResponse.json();
 
-        let published = Array.isArray(data.articles)
-            ? data.articles.filter(article =>
-                article &&
-                article.filename &&
-                (
-                    article.published === true ||
-                    article.published === "true"
-                )
-            )
-            : [];
+        return {
+            ...article,
+            filename: file.name
+        };
+    })
+);
+
+let published = articles.filter(article =>
+    article &&
+    (
+        article.published === true ||
+        article.published === "true"
+    )
+);
 
         /* SORT NEWEST FIRST */
 
