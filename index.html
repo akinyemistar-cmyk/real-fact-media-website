@@ -624,19 +624,7 @@ footer p {
 
     </div>
 </section>
-
-<!-- LATEST NEWS -->
-
-<section class="container">
-
-    <h2 class="section-title">Latest News</h2>
-
-    <div class="news-grid" id="latest-news">
-        <p>Loading latest news...</p>
-    </div>
-
-</section>
-
+    
 <!-- LATEST ONLINE HEADLINES -->
 
 <section class="top-stories">
@@ -651,6 +639,19 @@ footer p {
     </div>
 
 </section>
+
+<!-- LATEST NEWS -->
+
+<section class="container">
+
+    <h2 class="section-title">Latest News</h2>
+
+    <div class="news-grid" id="latest-news">
+        <p>Loading latest news...</p>
+    </div>
+
+</section>
+
 
 <!-- MEDIA HUB -->
 
@@ -1388,7 +1389,7 @@ setInterval(loadOnlineBreakingNews, 30 * 60 * 1000);
 </script>
 
 
-<!-- ONLINE HEADLINES -->
+<!-- INTERNATIONAL ONLINE HEADLINES -->
 
 <script>
 
@@ -1398,15 +1399,29 @@ async function loadOnlineHeadlines() {
 
     if (!container) return;
 
+    container.textContent = "Loading international headlines...";
+
     try {
 
-        const response = await fetch(
-            "online-news.json?t=" + Date.now(),
-            { cache: "no-store" }
-        );
+        const params = new URLSearchParams({
+            query: '(world OR international OR politics OR economy OR technology OR sports OR climate)',
+            mode: "ArtList",
+            format: "json",
+            maxrecords: "30",
+            timespan: "24h",
+            sort: "DateDesc"
+        });
+
+        const apiURL =
+            "https://api.gdeltproject.org/api/v2/doc/doc?" +
+            params.toString();
+
+        const response = await fetch(apiURL, {
+            cache: "no-store"
+        });
 
         if (!response.ok) {
-            throw new Error("News file not found");
+            throw new Error("International news API unavailable");
         }
 
         const data = await response.json();
@@ -1417,34 +1432,69 @@ async function loadOnlineHeadlines() {
 
         container.innerHTML = "";
 
-        articles.slice(0, 12).forEach(article => {
+        const seen = new Set();
 
-            if (!article.title || !article.link) return;
+        articles.forEach(article => {
+
+            if (!article.title || !article.url) return;
+
+            if (!/^https?:\/\//i.test(article.url)) return;
+
+            const titleText = article.title.trim();
+
+            if (seen.has(titleText)) return;
+
+            seen.add(titleText);
 
             const headline = document.createElement("p");
             headline.className = "online-headline";
 
-            const link = document.createElement("a");
+            const country = document.createElement("strong");
+            country.textContent =
+                (article.sourcecountry || "International") + " — ";
 
-            link.textContent = article.title;
-            link.href = article.link;
+            const link = document.createElement("a");
+            link.textContent = titleText;
+            link.href = article.url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
 
+            const source = document.createElement("small");
+            source.textContent =
+                " | Source: " + (article.domain || "News outlet");
+
+            headline.appendChild(country);
             headline.appendChild(link);
+            headline.appendChild(source);
+
             container.appendChild(headline);
 
         });
 
         if (container.children.length === 0) {
-            container.textContent = "No new headlines available.";
+            container.textContent =
+                "No international headlines available right now.";
         }
+
+        const credit = document.createElement("p");
+        credit.style.fontSize = "12px";
+
+        const creditLink = document.createElement("a");
+        creditLink.href = "https://www.gdeltproject.org/";
+        creditLink.textContent = "International news data by GDELT";
+        creditLink.target = "_blank";
+        creditLink.rel = "noopener noreferrer";
+
+        credit.appendChild(creditLink);
+        container.appendChild(credit);
 
     } catch (error) {
 
-        container.textContent = "Headlines could not be loaded.";
+        console.error("International Headlines Error:", error);
 
-        console.error("Online Headlines Error:", error);
+        container.textContent =
+            "International headlines are temporarily unavailable. Please try again later.";
+
     }
 }
 
@@ -1453,6 +1503,7 @@ loadOnlineHeadlines();
 setInterval(loadOnlineHeadlines, 30 * 60 * 1000);
 
 </script>
+
 
 </body>
 </html>
