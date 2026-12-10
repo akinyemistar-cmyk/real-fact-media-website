@@ -1389,10 +1389,10 @@ setInterval(loadOnlineBreakingNews, 30 * 60 * 1000);
 </script>
 
 
+
 <!-- INTERNATIONAL ONLINE HEADLINES -->
 
 <script>
-
 async function loadOnlineHeadlines() {
 
     const container = document.getElementById("online-headlines");
@@ -1404,7 +1404,7 @@ async function loadOnlineHeadlines() {
     try {
 
         const params = new URLSearchParams({
-            query: '(world OR international OR politics OR economy OR technology OR sports OR climate)',
+            query: "world",
             mode: "ArtList",
             format: "json",
             maxrecords: "30",
@@ -1503,6 +1503,7 @@ loadOnlineHeadlines();
 setInterval(loadOnlineHeadlines, 30 * 60 * 1000);
 
 </script>
+
 
 
 </body>
