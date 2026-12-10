@@ -417,24 +417,53 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* CATEGORY STORIES */
+/* PROFESSIONAL CATEGORY NEWS CARDS */
 
 .category-story {
-    border-bottom: 1px solid #ddd;
-    padding: 12px 0;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.category-story:hover {
+    transform: translateY(-4px);
+}
+
+.category-story img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
 }
 
 .category-story h4 {
     color: #101820;
-    margin-bottom: 7px;
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 15px;
+}
+
+.category-story p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 15px 15px;
 }
 
 .category-story a {
     display: inline-block;
     color: #c8102e;
     font-weight: bold;
-    margin-top: 8px;
+    margin: 0 15px 18px;
     text-decoration: none;
+}
+
+.category-story a:hover {
+    text-decoration: underline;
 }
 
 /* ABOUT */
@@ -662,13 +691,6 @@ footer p {
     </p>
 </section>
 
-<!-- LATEST NEWS -->
-
-<h2 class="section-title">Latest News</h2>
-
-<div class="news-grid" id="latest-news">
-    <p>Loading latest news...</p>
-</div>
 
 <!-- NEWS CATEGORIES -->
 
@@ -684,13 +706,13 @@ footer p {
 
     <div class="card" id="nigeria">
         <h3>Nigeria News</h3>
-        <p>Breaking news, national developments and stories from across Nigeria.</p>
+        <p>Breaking news and national developments across Nigeria.</p>
         <div id="nigeria-news">Loading Nigerian stories...</div>
     </div>
 
     <div class="card" id="business">
         <h3>Business & Economy</h3>
-        <p>Updates on markets, finance, business and economic policies.</p>
+        <p>Markets, finance, business and economic policies.</p>
         <div id="business-news">Loading business stories...</div>
     </div>
 
@@ -702,14 +724,20 @@ footer p {
 
     <div class="card" id="investigations">
         <h3>Investigations</h3>
-        <p>In-depth reporting, accountability journalism and public interest stories.</p>
+        <p>In-depth reporting and accountability journalism.</p>
         <div id="investigations-news">Loading investigation stories...</div>
     </div>
 
     <div class="card" id="entertainment">
-        <h3>Entertainment & Sports</h3>
-        <p>Latest entertainment, celebrity and sporting developments.</p>
+        <h3>Entertainment</h3>
+        <p>Celebrity news, movies, music and entertainment.</p>
         <div id="entertainment-news">Loading entertainment stories...</div>
+    </div>
+
+    <div class="card" id="sports">
+        <h3>Sports</h3>
+        <p>Football, athletics and sporting developments around the world.</p>
+        <div id="sports-news">Loading sports stories...</div>
     </div>
 
 </div>
@@ -805,11 +833,51 @@ function renderCategory(sectionId, articles) {
         const story = document.createElement("div");
         story.className = "category-story";
 
+        /* ARTICLE IMAGE */
+
+        const imageUrl = getText(article.image);
+
+        if (imageUrl) {
+
+            const image = document.createElement("img");
+
+            image.src = new URL(
+                imageUrl.replace(/^\/+/, ""),
+                window.location.href
+            ).href;
+
+            image.alt = getText(article.title);
+            image.loading = "lazy";
+
+            image.onerror = function() {
+                this.style.display = "none";
+            };
+
+            story.appendChild(image);
+        }
+
+        /* ARTICLE HEADLINE */
+
         const title = document.createElement("h4");
         title.textContent = getText(article.title);
 
+        /* ARTICLE SUMMARY */
+
         const summary = document.createElement("p");
         summary.textContent = getText(article.summary);
+
+        /* PUBLICATION DATE */
+
+        if (article.date) {
+
+            const date = document.createElement("p");
+            date.className = "story-date";
+            date.textContent = getText(article.date);
+
+            story.appendChild(date);
+        }
+
+        /* READ FULL STORY */
 
         const link = document.createElement("a");
         link.textContent = "Read Full Story";
@@ -1013,7 +1081,7 @@ function renderLatestNews(published) {
         container.appendChild(card);
 
     });
-}
+
 /* DISPLAY ALL NEWS */
 
 function renderNews(published) {
@@ -1038,13 +1106,13 @@ function renderNews(published) {
         getText(article.category).toLowerCase().includes("investigation")
     );
 
-    const entertainment = published.filter(article => {
+    const entertainment = published.filter(article =>
+        getText(article.category).toLowerCase().includes("entertainment")
+    );
 
-        const category = getText(article.category).toLowerCase();
-
-        return category.includes("entertainment") ||
-               category.includes("sport");
-    });
+    const sports = published.filter(article =>
+        getText(article.category).toLowerCase().includes("sport")
+    );
 
     renderCategory("politics-news", politics);
     renderCategory("nigeria-news", nigeria);
@@ -1052,10 +1120,12 @@ function renderNews(published) {
     renderCategory("world-news", world);
     renderCategory("investigations-news", investigations);
     renderCategory("entertainment-news", entertainment);
+    renderCategory("sports-news", sports);
 
     renderTopStories(published);
     renderLatestNews(published);
 }
+
 
 
 /* LOAD NEWS FROM news.json */
