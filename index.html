@@ -1690,6 +1690,90 @@ corporate partnership opportunities.
 </div>
 
 <div class="ad-contact">
+    
+<h2>ADVERTISING ENQUIRY FORM</h2>
+
+<p>Complete the form below to request an advertising quotation.</p>
+
+<form id="advertiserForm"
+style="max-width:600px;margin:20px auto;text-align:left;">
+
+<label>Your Full Name</label>
+<input name="name" required
+placeholder="Enter your full name"
+style="width:100%;padding:13px;margin:8px 0 16px;">
+
+<label>Company / Organisation</label>
+<input name="company" required
+placeholder="Company name"
+style="width:100%;padding:13px;margin:8px 0 16px;">
+
+<label>Email Address</label>
+<input name="email" type="email" required
+placeholder="Your email address"
+style="width:100%;padding:13px;margin:8px 0 16px;">
+
+<label>Country</label>
+<input name="country" required
+placeholder="Enter your country"
+style="width:100%;padding:13px;margin:8px 0 16px;">
+
+<label>Advertising Package</label>
+<select name="package" required
+style="width:100%;padding:13px;margin:8px 0 16px;">
+<option value="">Select a package</option>
+<option>Website Advertising</option>
+<option>Sponsored Articles</option>
+<option>Business Spotlight</option>
+<option>Video Advertising</option>
+<option>Radio Advertising</option>
+<option>Social Media Promotion</option>
+<option>Starter Package</option>
+<option>Business Growth Package</option>
+<option>Premium Partnership</option>
+<option>Custom Advertising Package</option>
+</select>
+
+<label>Additional Information</label>
+<textarea name="message" rows="5"
+placeholder="Tell us about your advertising needs..."
+style="width:100%;padding:13px;margin:8px 0 16px;"></textarea>
+
+<button type="submit"
+style="background:#c8102e;color:white;
+padding:15px 24px;border:0;border-radius:5px;
+font-weight:bold;width:100%;cursor:pointer;">
+SUBMIT ADVERTISING ENQUIRY
+</button>
+
+</form>
+
+<script>
+document.getElementById("advertiserForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const f = new FormData(this);
+
+    const subject = encodeURIComponent(
+        "New Real Fact Media Advertising Enquiry"
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + f.get("name") +
+        "\nCompany: " + f.get("company") +
+        "\nEmail: " + f.get("email") +
+        "\nCountry: " + f.get("country") +
+        "\nPackage: " + f.get("package") +
+        "\nMessage: " + f.get("message")
+    );
+
+    window.location.href =
+        "mailto:realfactmedianews@gmail.com?subject="
+        + subject + "&body=" + body;
+});
+</script>
+
 <h2>LET'S WORK TOGETHER</h2>
 
 <p>
