@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://real-fact-media-website.realfactmedia.workers.dev/sitemap.xml
