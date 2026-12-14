@@ -1,3 +1,4 @@
+
 name: Real Fact Media News Update
 
 on:
@@ -24,8 +25,54 @@ jobs:
       - name: Collect online news
         run: python scripts/fetch_news.py
 
-      - name: Save updated news
+      - name: Generate automatic sitemap
+        run: |
+          python - <<'PY'
+          import json
+          import glob
+          import os
+          from urllib.parse import quote
+          from xml.sax.saxutils import escape
+
+          base = "https://real-fact-media-website.realfactmedia.workers.dev"
+          urls = [base + "/"]
+
+          for path in glob.glob("content/news/*.json"):
+              try:
+                  with open(path, encoding="utf-8") as f:
+                      article = json.load(f)
+
+                  if article.get("published") is True:
+                      filename = quote(os.path.basename(path))
+                      urls.append(
+                          base + "/article?file=" + filename
+                      )
+              except Exception as e:
+                  print(f"Skipping {path}: {e}")
+
+          entries = []
+
+          for url in sorted(set(urls)):
+              entries.append(
+                  "<url><loc>" + escape(url) +
+                  "</loc><changefreq>daily</changefreq></url>"
+              )
+
+          xml = (
+              '<?xml version="1.0" encoding="UTF-8"?>'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+              + "".join(entries) +
+              '</urlset>'
+          )
+
+          with open("sitemap.xml", "w", encoding="utf-8") as f:
+              f.write(xml)
+
+          print(f"Sitemap generated with {len(urls)} URLs.")
+          PY
+
+      - name: Save updated news and sitemap
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Automatically update online news"
-          file_pattern: "online-news.json"
+          commit_message: "Automatically update news and sitemap"
+          file_pattern: "online-news.json sitemap.xml"
