@@ -638,7 +638,49 @@ footer p {
     }
 }
 
+/* TWO STICKY ADVERTISING SIDEBARS */
+
+.news-page-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 25px auto;
+    align-items: start;
+}
+
+.news-ad-sidebar {
+    position: sticky;
+    top: 15px;
+}
+
+.news-ad-sidebar .news-ad-banner {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.news-main-content {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .news-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .news-ad-sidebar {
+        position: static;
+    }
+
+    .news-ad-sidebar .news-ad-banner {
+        min-height: 150px;
+    }
+}
+
 </style>
+    
 </head>
 
 <body>
@@ -771,17 +813,45 @@ footer p {
 
 </section>
 
-<!-- LATEST NEWS -->
+<!-- LATEST NEWS WITH TWO ADVERTISING SIDEBARS -->
 
 <section class="container">
 
     <h2 class="section-title">Latest News</h2>
 
-    <div class="news-grid" id="latest-news">
-        <p>Loading latest news...</p>
+    <div class="news-page-layout">
+
+        <!-- LEFT ADVERTISING SIDEBAR -->
+        <aside class="news-ad-sidebar">
+            <div class="news-ad-banner">
+                <span>ADVERTISEMENT</span>
+                <strong>YOUR BUSINESS HERE</strong>
+                <p>Reach thousands of readers with Real Fact Media.</p>
+                <a href="#advertise">Advertise With Us</a>
+            </div>
+        </aside>
+
+        <!-- MAIN NEWS CONTENT -->
+        <div class="news-main-content">
+            <div class="news-grid" id="latest-news">
+                <p>Loading latest news...</p>
+            </div>
+        </div>
+
+        <!-- RIGHT ADVERTISING SIDEBAR -->
+        <aside class="news-ad-sidebar">
+            <div class="news-ad-banner">
+                <span>ADVERTISEMENT</span>
+                <strong>PROMOTE YOUR BRAND</strong>
+                <p>Give your business the visibility it deserves.</p>
+                <a href="#advertise">Book Ad Space</a>
+            </div>
+        </aside>
+
     </div>
 
 </section>
+
 
 
 <!-- MEDIA HUB -->
