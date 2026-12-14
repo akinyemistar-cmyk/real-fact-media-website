@@ -546,6 +546,98 @@ footer p {
         font-size: 12px;
     }
 }
+    
+/* ADVERTISING AND MOVING ARTICLE STRIP */
+
+.news-ad-break {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 12px;
+}
+
+.news-ad-banner {
+    background: #101820;
+    color: white;
+    border: 2px solid #f5c518;
+    padding: 22px 12px;
+    text-align: center;
+    margin: 15px 0;
+    border-radius: 7px;
+}
+
+.news-ad-banner strong {
+    display: block;
+    color: #f5c518;
+    font-size: 23px;
+}
+
+.news-ad-banner a {
+    display: inline-block;
+    color: white;
+    background: #c8102e;
+    padding: 8px 15px;
+    margin-top: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.article-ticker {
+    display: flex;
+    align-items: center;
+    background: #101820;
+    overflow: hidden;
+    min-height: 55px;
+}
+
+.article-ticker-label {
+    background: #c8102e;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.article-ticker-window {
+    flex: 1;
+    overflow: hidden;
+}
+
+.article-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: articleScroll 45s linear infinite;
+}
+
+.article-ticker-track a {
+    color: #f5c518;
+    text-decoration: none;
+    font-weight: bold;
+    white-space: nowrap;
+    padding: 15px 25px;
+}
+
+.article-ticker-track a::after {
+    content: " • ";
+    color: white;
+    margin-left: 20px;
+}
+
+.article-ticker-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes articleScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-ticker-track {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
@@ -625,6 +717,44 @@ footer p {
 
     </div>
 </section>
+    
+<!-- ADVERTISING AND MOVING NEWS STRIP -->
+
+<section class="news-ad-break">
+
+    <div class="news-ad-banner" id="mid-advertisement">
+        <span>ADVERTISEMENT</span>
+        <strong>YOUR BUSINESS HERE</strong>
+        <p>Reach readers through Real Fact Media.</p>
+        <a href="#advertise">Advertise With Us</a>
+    </div>
+
+    <div class="article-ticker">
+
+        <span class="article-ticker-label">
+            LATEST NEWS
+        </span>
+
+        <div class="article-ticker-window">
+            <div id="published-article-ticker"
+                 class="article-ticker-track">
+                <a href="#latest-news">
+                    Loading published headlines...
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="news-ad-banner" id="bottom-advertisement">
+        <span>ADVERTISEMENT</span>
+        <strong>GROW YOUR BRAND WITH US</strong>
+        <p>Book an advertising space today.</p>
+        <a href="#advertise">Contact Our Advertising Team</a>
+    </div>
+
+</section>
+
     
 <!-- LATEST ONLINE HEADLINES -->
 
