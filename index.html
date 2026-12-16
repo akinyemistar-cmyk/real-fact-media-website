@@ -1255,6 +1255,43 @@ function renderTopStories(published) {
     });
 }
 
+/* DISPLAY PUBLISHED ARTICLE TICKER */
+
+function renderPublishedArticleTicker(published) {
+
+    const ticker = document.getElementById(
+        "published-article-ticker"
+    );
+
+    if (!ticker) return;
+
+    ticker.innerHTML = "";
+
+    if (!published || published.length === 0) {
+        ticker.textContent = "No published headlines yet.";
+        return;
+    }
+
+    published.slice(0, 15).forEach(article => {
+
+        const link = document.createElement("a");
+
+        link.href = articleLink(article);
+        link.textContent = getText(article.title);
+
+        ticker.appendChild(link);
+    });
+
+    published.slice(0, 15).forEach(article => {
+
+        const link = document.createElement("a");
+
+        link.href = articleLink(article);
+        link.textContent = getText(article.title);
+
+        ticker.appendChild(link);
+    });
+}
 
 /* DISPLAY LATEST NEWS */
 
@@ -1264,12 +1301,16 @@ function renderLatestNews(published) {
 
     if (!container) return;
 
+    renderPublishedArticleTicker(published);
+
     container.innerHTML = "";
 
-    if (published.length === 0) {
+    if (!published || published.length === 0) {
+
         container.textContent = "No published news articles yet.";
         return;
     }
+
 
     published.forEach(article => {
 
@@ -1316,6 +1357,45 @@ function renderLatestNews(published) {
     });
 }
 
+
+/* DISPLAY PUBLISHED ARTICLE HEADLINES */
+
+function renderPublishedArticleTicker(published) {
+
+    const ticker = document.getElementById(
+        "published-article-ticker"
+    );
+
+    if (!ticker) return;
+
+    ticker.innerHTML = "";
+
+    if (!published || published.length === 0) {
+        ticker.textContent = "No published headlines yet.";
+        return;
+    }
+
+    const createHeadlines = () => {
+
+        published.slice(0, 15).forEach(article => {
+
+            const headline = document.createElement("a");
+
+            headline.href = articleLink(article);
+            headline.textContent = getText(article.title);
+
+            ticker.appendChild(headline);
+
+        });
+
+    };
+
+    // First set of headlines
+    createHeadlines();
+
+    // Second set for continuous scrolling
+    createHeadlines();
+}
 
 /* DISPLAY ALL NEWS */
 
