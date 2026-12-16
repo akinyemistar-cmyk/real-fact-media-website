@@ -546,16 +546,22 @@ footer p {
         font-size: 12px;
     }
 }
-    
+
 /* ADVERTISING AND MOVING ARTICLE STRIP */
 
 .news-ad-break {
+    display: block;
+    width: 100%;
     max-width: 1200px;
     margin: 30px auto;
     padding: 0 12px;
+    box-sizing: border-box;
 }
 
 .news-ad-banner {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
     background: #101820;
     color: white;
     border: 2px solid #f5c518;
@@ -584,9 +590,11 @@ footer p {
 .article-ticker {
     display: flex;
     align-items: center;
+    width: 100%;
     background: #101820;
     overflow: hidden;
     min-height: 55px;
+    box-sizing: border-box;
 }
 
 .article-ticker-label {
@@ -596,9 +604,12 @@ footer p {
     font-weight: bold;
     white-space: nowrap;
     z-index: 1;
+    flex-shrink: 0;
+}
 
 .article-ticker-window {
     flex: 1;
+    min-width: 0;
     overflow: hidden;
 }
 
@@ -613,29 +624,22 @@ footer p {
     text-decoration: none;
     font-weight: bold;
     white-space: nowrap;
-    padding: 15px 25px;
+    padding: 0 25px;
 }
 
-.article-ticker-track a::after {
-    content: " • ";
-    color: white;
-    margin-left: 20px;
-}
-
-.article-ticker-track:hover {
+.article-ticker:hover .article-ticker-track {
     animation-play-state: paused;
 }
 
 @keyframes articleScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .article-ticker-track {
-        animation: none;
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
     }
 }
+
 
 
 /* TWO STICKY ADVERTISING SIDEBARS */
