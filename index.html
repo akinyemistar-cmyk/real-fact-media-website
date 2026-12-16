@@ -551,17 +551,18 @@ footer p {
 
 .news-ad-break {
     display: block;
-    width: 100%;
+    width: calc(100% - 24px);
     max-width: 1200px;
     margin: 30px auto;
-    padding: 0 12px;
-    box-sizing: border-box;
 }
 
 .news-ad-banner {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    box-sizing: border-box;
+    min-height: 150px;
     background: #101820;
     color: white;
     border: 2px solid #f5c518;
@@ -587,14 +588,15 @@ footer p {
     border-radius: 4px;
 }
 
+/* LATEST NEWS MOVING TICKER */
+
 .article-ticker {
     display: flex;
     align-items: center;
     width: 100%;
+    min-height: 55px;
     background: #101820;
     overflow: hidden;
-    min-height: 55px;
-    box-sizing: border-box;
 }
 
 .article-ticker-label {
@@ -603,8 +605,8 @@ footer p {
     padding: 15px;
     font-weight: bold;
     white-space: nowrap;
-    z-index: 1;
     flex-shrink: 0;
+    z-index: 2;
 }
 
 .article-ticker-window {
@@ -615,16 +617,25 @@ footer p {
 
 .article-ticker-track {
     display: flex;
+    flex-wrap: nowrap;
     width: max-content;
-    animation: articleScroll 90s linear infinite;
+    flex-shrink: 0;
+    animation: articleScroll 55s linear infinite;
+    will-change: transform;
 }
 
 .article-ticker-track a {
+    display: block;
+    flex-shrink: 0;
     color: #f5c518;
     text-decoration: none;
     font-weight: bold;
     white-space: nowrap;
     padding: 0 25px;
+}
+
+.article-ticker-track a:hover {
+    color: white;
 }
 
 .article-ticker:hover .article-ticker-track {
@@ -640,46 +651,70 @@ footer p {
     }
 }
 
-
-
-/* TWO STICKY ADVERTISING SIDEBARS */
+/* TWO ADVERTISING SIDEBARS */
 
 .news-page-layout {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr) 200px;
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) minmax(140px, 190px);
     gap: 20px;
+    width: 100%;
     max-width: 1400px;
     margin: 25px auto;
     align-items: start;
 }
 
 .news-ad-sidebar {
+    display: block;
+    min-width: 0;
     position: sticky;
     top: 15px;
 }
 
 .news-ad-sidebar .news-ad-banner {
-    min-height: 250px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-height: 280px;
+    padding: 18px 10px;
 }
 
 .news-main-content {
     min-width: 0;
+    width: 100%;
 }
+
+/* TABLET AND MOBILE */
 
 @media (max-width: 900px) {
     .news-page-layout {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .news-ad-sidebar {
         position: static;
+        width: 100%;
     }
 
     .news-ad-sidebar .news-ad-banner {
-        min-height: 150px;
+        min-height: 130px;
+    }
+
+    .news-main-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .article-ticker-label {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .article-ticker-track a {
+        font-size: 13px;
+        padding: 0 15px;
+    }
+
+    .news-ad-banner strong {
+        font-size: 20px;
     }
 }
 
@@ -1271,30 +1306,33 @@ function renderPublishedArticleTicker(published) {
 
     ticker.innerHTML = "";
 
-    if (!published || published.length === 0) {
+    const articles = (published || [])
+        .filter(article => article && getText(article.title))
+        .slice(0, 15);
+
+    if (articles.length === 0) {
         ticker.textContent = "No published headlines yet.";
+        ticker.style.animation = "none";
         return;
     }
 
-    published.slice(0, 15).forEach(article => {
+    // Create two identical groups
+    for (let group = 0; group < 2; group++) {
 
-        const link = document.createElement("a");
+        articles.forEach(article => {
 
-        link.href = articleLink(article);
-        link.textContent = getText(article.title);
+            const link = document.createElement("a");
 
-        ticker.appendChild(link);
-    });
+            link.href = articleLink(article);
+            link.textContent = getText(article.title);
 
-    published.slice(0, 15).forEach(article => {
+            ticker.appendChild(link);
 
-        const link = document.createElement("a");
+        });
 
-        link.href = articleLink(article);
-        link.textContent = getText(article.title);
+    }
 
-        ticker.appendChild(link);
-    });
+    ticker.style.animation = "articleScroll 55s linear infinite";
 }
 
 /* DISPLAY LATEST NEWS */
