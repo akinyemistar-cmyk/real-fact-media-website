@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,9 +73,18 @@ h2 {
 }
 
 .featured-image {
+    display: block;
     width: 100%;
+    height: auto;
+    object-fit: contain;
     border-radius: 7px;
     margin: 20px 0;
+}
+
+.image-error {
+    color: #c8102e;
+    font-size: 14px;
+    margin: 10px 0;
 }
 
 .summary {
@@ -110,38 +120,57 @@ footer {
     margin-top: 40px;
 }
 
+@media (max-width: 600px) {
+    .container {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .article-box {
+        padding: 17px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .story {
+        font-size: 16px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>REAL FACT MEDIA</h1>
-<p>Truth Without Compromise | Journalism for the People</p>
+    <h1>REAL FACT MEDIA</h1>
+    <p>Truth Without Compromise | Journalism for the People</p>
 </header>
 
 <nav>
-<a href="index.html">← Back to Homepage</a>
+    <a href="index.html">← Back to Homepage</a>
 </nav>
 
 <div class="container">
-
-<div class="article-box" id="article">
-<p>Loading news article...</p>
-</div>
-
+    <div class="article-box" id="article">
+        <p>Loading news article...</p>
+    </div>
 </div>
 
 <footer>
-<h3>REAL FACT MEDIA</h3>
-<p>Truth Without Compromise.</p>
-<p>© 2026 Real Fact Media. All Rights Reserved.</p>
+    <h3>REAL FACT MEDIA</h3>
+    <p>Truth Without Compromise.</p>
+    <p>© 2026 Real Fact Media. All Rights Reserved.</p>
 </footer>
 
 <script>
 
 const params = new URLSearchParams(window.location.search);
 const filename = params.get("file");
+
+const GITHUB_RAW =
+"https://raw.githubusercontent.com/akinyemistar-cmyk/real-fact-media-website/main/";
 
 function cleanText(value) {
     if (typeof value === "string") {
@@ -159,6 +188,38 @@ function cleanText(value) {
     return "";
 }
 
+function getImagePath(value) {
+    const image = cleanText(value).trim();
+
+    if (!image) return "";
+
+    // Keep externally hosted images unchanged.
+    if (/^https?:\/\//i.test(image)) {
+        return image;
+    }
+
+    // Handle protocol-relative image addresses.
+    if (image.startsWith("//")) {
+        return window.location.protocol + image;
+    }
+
+    // Normalize local upload paths.
+    const path = image.replace(/^\.?\//, "").replace(/^\/+/, "");
+
+    // Load uploaded pictures directly from GitHub.
+    if (path.startsWith("uploads/")) {
+        const safePath = path
+            .split("/")
+            .map(part => encodeURIComponent(part))
+            .join("/");
+
+        return GITHUB_RAW + safePath;
+    }
+
+    // Handle other website-relative image paths.
+    return new URL(path, window.location.origin + "/").href;
+}
+
 async function loadArticle() {
 
     const box = document.getElementById("article");
@@ -170,22 +231,18 @@ async function loadArticle() {
 
     try {
 
-        const url =
-        "https://raw.githubusercontent.com/akinyemistar-cmyk/real-fact-media-website/main/content/news/"
-        + encodeURIComponent(filename);
+        const articleUrl =
+            GITHUB_RAW +
+            "content/news/" +
+            encodeURIComponent(filename);
 
-        const response = await fetch(url);
+        const response = await fetch(articleUrl);
 
         if (!response.ok) {
-            throw new Error("Article not found");
+            throw new Error("Article file not found");
         }
 
         const article = await response.json();
-
-        if (article.published !== true &&
-            article.published !== "true") {
-            throw new Error("Article is not published");
-        }
 
         box.innerHTML = "";
 
@@ -198,52 +255,90 @@ async function loadArticle() {
 
         const date = document.createElement("p");
         date.className = "date";
-        date.textContent = article.date || "";
+        date.textContent = cleanText(article.date);
 
         box.append(category, title, date);
 
+        // FEATURED IMAGE
         if (article.image) {
-    const img = document.createElement("img");
 
-    img.className = "featured-image";
+            const img = document.createElement("img");
+            img.className = "featured-image";
+            img.alt = cleanText(article.title);
+            img.loading = "eager";
 
-    img.src = new URL(
-        cleanText(article.image).replace(/^\/+/, ""),
-        window.location.href
-    ).href;
+            const originalPath = cleanText(article.image).trim();
+            const imageUrl = getImagePath(originalPath);
 
-    img.alt = cleanText(article.title);
+            img.onerror = function() {
 
-    img.onerror = function() {
-        this.style.display = "none";
-    };
+                // Try the Cloudflare uploads folder as a fallback.
+                if (
+                    !this.dataset.fallbackTried &&
+                    !/^https?:\/\//i.test(originalPath)
+                ) {
+                    this.dataset.fallbackTried = "true";
 
-    box.appendChild(img);
-}
+                    const path = originalPath
+                        .replace(/^\.?\//, "")
+                        .replace(/^\/+/, "");
 
-        const summary = document.createElement("p");
-        summary.className = "summary";
-        summary.textContent = cleanText(article.summary);
-        box.appendChild(summary);
+                    this.src = new URL(
+                        path,
+                        window.location.origin + "/"
+                    ).href;
 
+                    return;
+                }
+
+                this.style.display = "none";
+
+                const errorMessage = document.createElement("p");
+                errorMessage.className = "image-error";
+                errorMessage.textContent =
+                    "Image unavailable. Please check the uploaded image file.";
+
+                this.insertAdjacentElement("afterend", errorMessage);
+            };
+
+            img.src = imageUrl;
+            box.appendChild(img);
+        }
+
+        // ARTICLE SUMMARY
+        if (article.summary) {
+            const summary = document.createElement("p");
+            summary.className = "summary";
+            summary.textContent = cleanText(article.summary);
+            box.appendChild(summary);
+        }
+
+        // FULL ARTICLE
         const story = document.createElement("div");
         story.className = "story";
-        story.textContent = cleanText(article.body);
+        story.textContent = cleanText(
+            article.body || article.content || article.story
+        );
+
         box.appendChild(story);
 
+        // SOCIAL SHARING
         const share = document.createElement("div");
         share.className = "share";
 
         const heading = document.createElement("h3");
         heading.textContent = "Share this story";
-        share.appendChild(heading);
 
         const whatsapp = document.createElement("a");
         whatsapp.textContent = "Share on WhatsApp";
         whatsapp.href =
             "https://wa.me/?text=" +
-            encodeURIComponent(article.title + " " + window.location.href);
+            encodeURIComponent(
+                cleanText(article.title) + " " +
+                window.location.href
+            );
         whatsapp.target = "_blank";
+        whatsapp.rel = "noopener noreferrer";
 
         const facebook = document.createElement("a");
         facebook.textContent = "Share on Facebook";
@@ -251,16 +346,20 @@ async function loadArticle() {
             "https://www.facebook.com/sharer/sharer.php?u=" +
             encodeURIComponent(window.location.href);
         facebook.target = "_blank";
+        facebook.rel = "noopener noreferrer";
 
-        share.append(whatsapp, facebook);
+        share.append(heading, whatsapp, facebook);
         box.appendChild(share);
 
-        document.title = cleanText(article.title) + " | Real Fact Media";
+        document.title =
+            cleanText(article.title) + " | Real Fact Media";
 
     } catch (error) {
 
+        console.error("Article loading error:", error);
+
         box.textContent =
-            "Sorry, this article could not be loaded. Please try again later.";
+            "Sorry, this article could not be loaded. Please check the article file and try again.";
 
     }
 }
