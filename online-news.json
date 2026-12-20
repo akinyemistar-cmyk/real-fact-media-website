@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "title": "UN urges Nigerian youths to promote peace through football",
+      "summary": "The UN urges Nigerian youths to use football to promote peace, inclusion and development at a Lagos festival of over 600 players from 33 academies. Read More: https://punchng.com/un-urges-nigerian-youths-to-promote-peace-through-football/",
+      "link": "https://punchng.com/un-urges-nigerian-youths-to-promote-peace-through-football/?utm_source=rss.punchng.com&utm_medium=web",
+      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
+      "source": "Punch Newspapers",
+      "category": "Nigeria News",
+      "publishedAt": "Sun, 20 Dec 2026 12:45:32 +0000"
+    },
+    {
       "title": "Yuletide: High food prices force some Abuja residents to cut plans",
       "summary": "Abuja residents tell NAN rising food prices are forcing them to scale back Christmas plans, buy in bulk and seek cheaper alternatives. Read More: https://punchng.com/yuletide-high-food-prices-force-some-abuja-residents-to-cut-plans/",
       "link": "https://punchng.com/yuletide-high-food-prices-force-some-abuja-residents-to-cut-plans/?utm_source=rss.punchng.com&utm_medium=web",
@@ -260,15 +269,6 @@
       "source": "Punch Newspapers",
       "category": "Nigeria News",
       "publishedAt": "Sun, 20 Dec 2026 06:10:32 +0000"
-    },
-    {
-      "title": "South-East APC notifies NWC of Okorocha’s expulsion",
-      "summary": "South-East APC has ratified Rochas Okorocha’s expulsion and notified the NWC, citing the party constitution and a disciplinary process that began in Ideato Read More: https://punchng.com/south-east-apc-notifies-nwc-of-okorochas-expulsion/",
-      "link": "https://punchng.com/south-east-apc-notifies-nwc-of-okorochas-expulsion/?utm_source=rss.punchng.com&utm_medium=web",
-      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
-      "source": "Punch Newspapers",
-      "category": "Nigeria News",
-      "publishedAt": "Sun, 20 Dec 2026 06:10:10 +0000"
     },
     {
       "title": "2027: Governorship candidates dogged by corruption cases, haunted by alleged past misconduct",
@@ -541,6 +541,6 @@
       "publishedAt": "Fri, 18 Dec 2026 12:34:50 GMT"
     }
   ],
-  "lastUpdated": "2026-12-20T11:28:19.278782+00:00",
+  "lastUpdated": "2026-12-20T11:58:59.528858+00:00",
   "sourcesChecked": 5
 }
