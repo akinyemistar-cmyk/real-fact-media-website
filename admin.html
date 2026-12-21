@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Fact Media | Admin Dashboard</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f4f7;
+  color: #222;
+}
+header {
+  background: #111827;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 20px;
+}
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0001;
+}
+input, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+input {
+  border: 1px solid #ccc;
+}
+button {
+  background: #b91c1c;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+#dashboard {
+  display: none;
+}
+.message {
+  margin-top: 12px;
+  color: #b91c1c;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>REAL FACT MEDIA</h1>
+  <p>Editorial Admin Dashboard</p>
+</header>
+
+<main>
+  <section class="panel" id="login">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminToken"
+      placeholder="Enter administrator password">
+    <button onclick="loginAdmin()">Login</button>
+    <p class="message" id="loginMessage"></p>
+  </section>
+
+  <section class="panel" id="dashboard">
+    <h2>Newsroom Dashboard</h2>
+    <p>Welcome, Administrator.</p>
+    <button onclick="loadPending()">Refresh Pending Articles</button>
+    <div id="articles"></div>
+    <button onclick="logoutAdmin()">Logout</button>
+  </section>
+</main>
+<script>
+const API = "https://real-fact-media-api.realfactmedia.workers.dev";
+
+let adminToken = "";
+
+async function loginAdmin() {
+  const token = document.getElementById("adminToken").value.trim();
+  const message = document.getElementById("loginMessage");
+
+  if (!token) {
+    message.textContent = "Enter your administrator password.";
+    return;
+  }
+
+  message.textContent = "Checking login...";
+
+  try {
+    const response = await fetch(API + "/admin/pending", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    if (!response.ok) {
+      message.textContent = "Login failed. Check your password.";
+      return;
+    }
+
+    adminToken = token;
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    showArticles(await response.json());
+
+  } catch (error) {
+    message.textContent = "Connection error. Please try again.";
+  }
+}
+
+async function loadPending() {
+  try {
+    const response = await fetch(API + "/admin/pending", {
+      headers: {
+        "Authorization": "Bearer " + adminToken
+      }
+    });
+
+    if (!response.ok) {
+      alert("Could not load articles.");
+      return;
+    }
+
+    showArticles(await response.json());
+
+  } catch (error) {
+    alert("Connection error.");
+  }
+}
+
+function showArticles(articles) {
+  const area = document.getElementById("articles");
+  area.replaceChildren();
+
+  if (!Array.isArray(articles) || articles.length === 0) {
+    area.textContent = "No pending articles yet.";
+    return;
+  }
+
+  articles.forEach(article => {
+    const item = document.createElement("div");
+    item.className = "panel";
+
+    const title = document.createElement("h3");
+    title.textContent = article.title || "Untitled article";
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + (article.category || "Unspecified");
+
+    item.append(title, category);
+    area.appendChild(item);
+  });
+}
+
+function logoutAdmin() {
+  adminToken = "";
+  document.getElementById("adminToken").value = "";
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login").style.display = "block";
+  document.getElementById("loginMessage").textContent = "";
+}
+    </script>
+    </body>
+</html>
