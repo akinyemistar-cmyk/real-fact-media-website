@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "title": "NADF distributes onion inputs to 2,500 farmers in Kebbi",
+      "summary": "NADF has begun distributing seeds, fertiliser and agrochemicals to 2,500 onion farmers in Kebbi under the second phase of its onion intervention programme. Read More: https://punchng.com/nadf-distributes-onion-inputs-to-2500-farmers-in-kebbi/",
+      "link": "https://punchng.com/nadf-distributes-onion-inputs-to-2500-farmers-in-kebbi/?utm_source=rss.punchng.com&utm_medium=web",
+      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
+      "source": "Punch Newspapers",
+      "category": "Nigeria News",
+      "publishedAt": "Wed, 23 Dec 2026 03:32:01 +0000"
+    },
+    {
       "title": "2027 elections must hold as scheduled – Yiaga Africa",
       "summary": "Yiaga Africa says the 2027 elections must hold as scheduled and that voters’ register defects must not justify postponement, urging an independent audit. Read More: https://punchng.com/2027-elections-must-hold-as-scheduled-yiaga-africa/",
       "link": "https://punchng.com/2027-elections-must-hold-as-scheduled-yiaga-africa/?utm_source=rss.punchng.com&utm_medium=web",
@@ -260,15 +269,6 @@
       "source": "Punch Newspapers",
       "category": "Nigeria News",
       "publishedAt": "Wed, 23 Dec 2026 00:34:27 +0000"
-    },
-    {
-      "title": "FCMB backs N7bn palm oil plant to cut imports",
-      "summary": "JB Farms inaugurates a 30-tonne-per-hour palm oil processing plant in Ore, Ondo State, backed by a N7bn FCMB facility to cut imports and save forex. Read More: https://punchng.com/fcmb-backs-n7bn-palm-oil-plant-to-cut-imports/",
-      "link": "https://punchng.com/fcmb-backs-n7bn-palm-oil-plant-to-cut-imports/?utm_source=rss.punchng.com&utm_medium=web",
-      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
-      "source": "Punch Newspapers",
-      "category": "Nigeria News",
-      "publishedAt": "Wed, 23 Dec 2026 00:34:07 +0000"
     },
     {
       "title": "First Lady Commends Uba Sani For Sustaining Christmas Carol",
@@ -541,6 +541,6 @@
       "publishedAt": "Mon, 21 Dec 2026 13:11:29 GMT"
     }
   ],
-  "lastUpdated": "2026-12-23T01:55:23.648107+00:00",
+  "lastUpdated": "2026-12-23T02:42:03.175640+00:00",
   "sourcesChecked": 5
 }
