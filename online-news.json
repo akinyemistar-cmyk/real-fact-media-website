@@ -1,6 +1,24 @@
 {
   "articles": [
     {
+      "title": "OpenAI CEO proposes limits on AI intelligence to ensure human control",
+      "summary": "OpenAI Chief Executive Officer Sam Altman has renewed calls for government regulation of artificial intelligence amid safety concerns around AI models. Read More: https://punchng.com/openai-ceo-proposes-limits-on-ai-intelligence-to-ensure-human-control/",
+      "link": "https://punchng.com/openai-ceo-proposes-limits-on-ai-intelligence-to-ensure-human-control/?utm_source=rss.punchng.com&utm_medium=web",
+      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
+      "source": "Punch Newspapers",
+      "category": "Nigeria News",
+      "publishedAt": "Thu, 24 Dec 2026 06:27:19 +0000"
+    },
+    {
+      "title": "PROFILE: Catherine Pollard, first woman appointed to lead UN as caretaker secretary-general",
+      "summary": "Catherine Pollard becomes the first woman to lead the UN as Caretaker Secretary-General from January 1, 2027. Read about her education and career. Read More: https://punchng.com/profile-catherine-pollard-first-woman-appointed-to-lead-un-as-caretaker-secretary-general/",
+      "link": "https://punchng.com/profile-catherine-pollard-first-woman-appointed-to-lead-un-as-caretaker-secretary-general/?utm_source=rss.punchng.com&utm_medium=web",
+      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
+      "source": "Punch Newspapers",
+      "category": "Nigeria News",
+      "publishedAt": "Thu, 24 Dec 2026 06:23:40 +0000"
+    },
+    {
       "title": "US alert: States tighten Christmas security",
       "summary": "Benue, Delta, Abia and other states beef up Christmas security after a US religious freedom commission warned of possible attacks on Christian communities. Read More: https://punchng.com/us-alert-states-tighten-christmas-security/",
       "link": "https://punchng.com/us-alert-states-tighten-christmas-security/?utm_source=rss.punchng.com&utm_medium=web",
@@ -251,24 +269,6 @@
       "source": "Punch Newspapers",
       "category": "Nigeria News",
       "publishedAt": "Thu, 24 Dec 2026 00:34:56 +0000"
-    },
-    {
-      "title": "Opposition can’t spring surprise, says Ekiti lawmaker",
-      "summary": "APC lawmaker Femi Bamisile says the ADC and NDC cannot spring a surprise in the January 16 presidential election and urges peace and civility. Read More: https://punchng.com/opposition-cant-spring-surprise-says-ekiti-lawmaker/",
-      "link": "https://punchng.com/opposition-cant-spring-surprise-says-ekiti-lawmaker/?utm_source=rss.punchng.com&utm_medium=web",
-      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
-      "source": "Punch Newspapers",
-      "category": "Nigeria News",
-      "publishedAt": "Thu, 24 Dec 2026 00:34:29 +0000"
-    },
-    {
-      "title": "Cleaning Okonjo-Iweala’s carbon footprint",
-      "summary": "WTO DG Okonjo-Iweala’s electric bicycle shows how personal choices cut carbon footprints. A column on electric mobility, policy and Nigeria’s cities. Read More: https://punchng.com/cleaning-okonjo-iwealas-carbon-footprint/",
-      "link": "https://punchng.com/cleaning-okonjo-iwealas-carbon-footprint/?utm_source=rss.punchng.com&utm_medium=web",
-      "image": "https://cdn.punchng.com/wp-content/uploads/2020/08/18131509/punch-logo-500x179-1.png",
-      "source": "Punch Newspapers",
-      "category": "Nigeria News",
-      "publishedAt": "Thu, 24 Dec 2026 00:34:14 +0000"
     },
     {
       "title": "The aid sector needs a different kind of leadership, By Wale Osofisan",
@@ -541,6 +541,6 @@
       "publishedAt": "Tue, 22 Dec 2026 17:38:10 GMT"
     }
   ],
-  "lastUpdated": "2026-12-24T04:45:14.953812+00:00",
+  "lastUpdated": "2026-12-24T05:42:31.788479+00:00",
   "sourcesChecked": 5
 }
