@@ -39,13 +39,6 @@ header h1 {
     font-weight:900;
     letter-spacing:1.5px;
 }
-    }
-header h1 {
-    color:var(--yellow);
-    font-size:clamp(27px,5vw,42px);
-    font-weight:900;
-    letter-spacing:1.5px;
-}
 header p { font-size:13px; margin-top:4px; }
 .header-tools {
     display:flex;
@@ -106,7 +99,8 @@ nav a {
     font-weight:bold;
     font-size:13px;
     border-radius:4px;
-}nav a:hover { background:var(--dark); color:var(--yellow); }
+}
+nav a:hover { background:var(--dark); color:var(--yellow); }
 .breaking {
     display:flex;
     align-items:center;
@@ -167,8 +161,6 @@ nav a {
     width:100%; min-height:145px; padding:20px 12px; margin:14px 0;
     text-align:center; color:white; background:var(--dark);
     border:2px solid var(--yellow); border-radius:7px;
-}
-   
 }
 .news-ad-banner strong { display:block; color:var(--yellow); font-size:21px; margin:3px 0; }
 .news-ad-banner a {
@@ -307,17 +299,17 @@ footer p { margin:6px 0; }
 </header>
 
 <nav aria-label="Main navigation">
-    <a href="#">Home</a>
+    <a href="index.html">Home</a>
     <a href="#politics">Politics</a>
     <a href="#nigeria">Nigeria</a>
     <a href="#business">Business</a>
     <a href="#world">World</a>
-    <a href="#radio">Radio</a>
-    <a href="#">Fashion Empire</a>
-    <a href="#movies">Movies</a>
-    <a href="#documentaries">Documentaries</a>
-    <a href="#podcasts">Podcasts</a>
-    <a href="#live">Live Broadcast</a>
+    <a href="https://eu4.fastcast4u.com/start/realfactradio" target="_blank" rel="noopener noreferrer">Radio</a>
+    <a href="fashion-empire.html">Fashion Empire</a>
+    <a href="movies.html">Movies</a>
+    <a href="documentaries.html">Documentaries</a>
+    <a href="podcasts.html">Podcasts</a>
+    <a href="live-broadcast.html">Live Broadcast</a>
     <a href="#contact">Contact</a>
     <a href="#advertise">Advertise With Us</a>
 </nav>
@@ -417,21 +409,25 @@ footer p { margin:6px 0; }
             <a class="media-link" href="https://eu4.fastcast4u.com/start/realfactradio" target="_blank" rel="noopener noreferrer">LISTEN LIVE</a>
             <p style="margin-top:12px">Broadcasting Truth.</p>
         </div>
-        <div class="media-card" id="movies">
+        <div class="media-card">
             <h3>🎬 Real Fact Movies</h3><p>Discover African movies and entertainment.</p>
-            <a class="media-link" href="#movies">Explore Movies</a>
+            <a class="media-link" href="movies.html">Explore Movies</a>
         </div>
-        <div class="media-card" id="documentaries">
+        <div class="media-card">
             <h3>🎥 Documentaries</h3><p>Stories, history and investigative reports.</p>
-            <a class="media-link" href="#documentaries">Watch Documentaries</a>
+            <a class="media-link" href="documentaries.html">Watch Documentaries</a>
         </div>
-        <div class="media-card" id="podcasts">
+        <div class="media-card">
             <h3>🎙️ Real Fact Podcasts</h3><p>Listen to conversations that matter.</p>
-            <a class="media-link" href="#podcasts">Listen to Podcasts</a>
+            <a class="media-link" href="podcasts.html">Listen to Podcasts</a>
         </div>
-        <div class="media-card" id="live">
+        <div class="media-card">
             <h3>📡 Real Fact Live</h3><p>Live reports, interviews and events.</p>
-            <a class="media-link" href="#live">Watch Live</a>
+            <a class="media-link" href="live-broadcast.html">Watch Live</a>
+        </div>
+        <div class="media-card">
+            <h3>👗 Fashion Empire</h3><p>Fashion, style, designers and African creativity.</p>
+            <a class="media-link" href="fashion-empire.html">Explore Fashion</a>
         </div>
     </div>
 </section>
@@ -524,6 +520,11 @@ function getText(value) {
     return value == null ? "" : String(value);
 }
 
+function getArticleImage(article) {
+    if (!article) return "";
+    return article.featured_image || article.image_url || article.image || article.featuredImage || article.thumbnail || "";
+}
+
 function getImageUrl(path) {
     const imagePath = getText(path);
     if (!imagePath) return "";
@@ -533,17 +534,23 @@ function getImageUrl(path) {
 }
 
 function articleLink(article) {
-    if (!article || !article.filename) return "#";
-    return "article.html?file=" + encodeURIComponent(article.filename);
+    if (!article) return "#";
+    // Preserve the existing article.html?file=... publishing workflow.
+    if (article.filename) return "article.html?file=" + encodeURIComponent(article.filename);
+    if (article.slug) return "article.html?file=" + encodeURIComponent(article.slug + ".json");
+    return "#latest-news";
 }
 
 function articleDate(article) {
-    const value = article && article.date ? new Date(article.date).getTime() : 0;
+    const raw = article && (article.published_at || article.created_at || article.date);
+    const value = raw ? new Date(raw).getTime() : 0;
     return Number.isFinite(value) ? value : 0;
 }
 
 function isPublished(article) {
-    return article && (article.published === true || String(article.published).toLowerCase() === "true");
+    if (!article) return false;
+    const status = String(article.status || "").toLowerCase();
+    return article.published === true || String(article.published).toLowerCase() === "true" || status === "published";
 }
 
 function categoryMatches(article, terms) {
@@ -554,7 +561,7 @@ function categoryMatches(article, terms) {
 function makeStoryCard(article) {
     const story = document.createElement("div");
     story.className = "category-story";
-    const imageUrl = getImageUrl(article.image);
+    const imageUrl = getImageUrl(getArticleImage(article));
     if (imageUrl) {
         const img = document.createElement("img");
         img.src = imageUrl;
@@ -633,7 +640,7 @@ function renderTopStories(articles) {
     summary.textContent = getText(featured.summary);
     link.href = articleLink(featured);
     link.style.display = "inline-block";
-    const featuredImageUrl = getImageUrl(featured.image);
+    const featuredImageUrl = getImageUrl(getArticleImage(featured));
     if (featuredImageUrl) {
         image.src = featuredImageUrl;
         image.alt = getText(featured.title);
@@ -654,7 +661,7 @@ function renderTopStories(articles) {
         storyLink.href = articleLink(article);
         storyLink.textContent = "READ STORY";
         let storyImage = box.querySelector("img");
-        const url = getImageUrl(article.image);
+        const url = getImageUrl(getArticleImage(article));
         if (url) {
             if (!storyImage) {
                 storyImage = document.createElement("img");
@@ -679,7 +686,7 @@ function renderLatestNews(articles) {
     articles.forEach(article => {
         const card = document.createElement("article");
         card.className = "article";
-        const imageUrl = getImageUrl(article.image);
+        const imageUrl = getImageUrl(getArticleImage(article));
         if (imageUrl) {
             const image = document.createElement("img");
             image.src = imageUrl;
@@ -721,52 +728,70 @@ function renderNews(articles) {
 
 async function loadNews() {
     const container = document.getElementById("latest-news");
-    try {
-        const api = "https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website/contents/content/news?ref=main";
-        const response = await fetch(api, {
-            cache: "no-store",
-            headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!response.ok) throw new Error("GitHub returned status " + response.status);
-        const files = await response.json();
-        if (!Array.isArray(files)) throw new Error("GitHub did not return a list of article files.");
-        const articleFiles = files.filter(file =>
-            file && file.type === "file" && /\.json$/i.test(file.name || "") && file.download_url
-        );
-        const results = await Promise.all(articleFiles.map(async file => {
-            try {
-                const articleResponse = await fetch(file.download_url, { cache: "no-store" });
-                if (!articleResponse.ok) return null;
-                const article = await articleResponse.json();
-                return { ...article, filename: file.name };
-            } catch (error) {
-                console.warn("Could not load article file:", file.name, error);
-                return null;
-            }
-        }));
-        let articles = results.filter(item => isPublished(item) && getText(item.title));
-        articles.sort((a, b) => articleDate(b) - articleDate(a));
-        const seen = new Set();
-        articles = articles.filter(article => {
-            const key = getText(article.title).toLowerCase().replace(/\s+/g, " ").trim();
-            if (!key || seen.has(key)) return false;
-            seen.add(key);
-            return true;
-        });
-        try { localStorage.setItem("realFactNewsBackup", JSON.stringify(articles)); }
-        catch (error) { console.warn("News backup could not be saved:", error); }
-        renderNews(articles);
-    } catch (error) {
-        console.error("Real Fact Media news loading error:", error);
+    const sources = [
+        "https://real-fact-media-api.realfactmedia.workers.dev/articles",
+        "https://api.github.com/repos/akinyemistar-cmyk/real-fact-media-website/contents/content/news?ref=main"
+    ];
+    let lastError = null;
+    for (const source of sources) {
         try {
-            const backup = JSON.parse(localStorage.getItem("realFactNewsBackup") || "[]");
-            if (Array.isArray(backup) && backup.length) {
-                renderNews(backup);
-                return;
+            const response = await fetch(source, { cache: "no-store", headers: { "Accept": "application/json" } });
+            if (!response.ok) throw new Error("News source returned " + response.status);
+            const payload = await response.json();
+            let articles = [];
+            if (Array.isArray(payload)) {
+                articles = payload;
+            } else if (payload && Array.isArray(payload.articles)) {
+                articles = payload.articles;
+            } else if (Array.isArray(payload.data)) {
+                articles = payload.data;
+            } else if (Array.isArray(payload.results)) {
+                articles = payload.results;
+            } else if (Array.isArray(payload) === false && source.includes("api.github.com") && Array.isArray(payload)) {
+                articles = payload;
             }
-        } catch (backupError) { console.warn("News backup could not be read:", backupError); }
-        if (container) container.textContent = "News temporarily unavailable. Please try again.";
+            // GitHub folder listing: fetch each JSON article file.
+            if (source.includes("api.github.com")) {
+                if (!Array.isArray(payload)) throw new Error("GitHub did not return an article file list.");
+                const files = payload.filter(file => file && file.type === "file" && /\.json$/i.test(file.name || "") && file.download_url);
+                articles = (await Promise.all(files.map(async file => {
+                    try {
+                        const itemResponse = await fetch(file.download_url, { cache: "no-store" });
+                        if (!itemResponse.ok) return null;
+                        return { ...(await itemResponse.json()), filename: file.name };
+                    } catch (error) { return null; }
+                }))).filter(Boolean);
+            }
+            articles = articles.map(article => ({
+                ...article,
+                image: getArticleImage(article),
+                date: article.published_at || article.created_at || article.date || "",
+                summary: article.summary || article.excerpt || "",
+                body: article.content || article.body || ""
+            })).filter(article => isPublished(article) && getText(article.title));
+            articles.sort((a,b) => articleDate(b) - articleDate(a));
+            const seen = new Set();
+            articles = articles.filter(article => {
+                const key = getText(article.title).toLowerCase().replace(/\s+/g," ").trim();
+                if (!key || seen.has(key)) return false;
+                seen.add(key); return true;
+            });
+            if (!articles.length && source.includes("workers.dev")) {
+                // Empty public API can be legitimate; try the legacy published JSON files next.
+                continue;
+            }
+            publishedArticles = articles;
+            try { localStorage.setItem("realFactNewsBackup", JSON.stringify(articles)); } catch (error) {}
+            renderNews(articles);
+            return;
+        } catch (error) { lastError = error; console.warn("News source failed:", source, error); }
     }
+    console.error("Real Fact Media news loading error:", lastError);
+    try {
+        const backup = JSON.parse(localStorage.getItem("realFactNewsBackup") || "[]");
+        if (Array.isArray(backup) && backup.length) { renderNews(backup); return; }
+    } catch (error) {}
+    if (container) container.textContent = "News is temporarily unavailable. Please check again shortly.";
 }
 
 /* Search covers title, summary, category and article body. */
