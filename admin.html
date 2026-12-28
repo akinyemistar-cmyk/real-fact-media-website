@@ -1,174 +1,297 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real Fact Media | Admin Dashboard</title>
+
 <style>
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f4f7;
-  color: #222;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f3f6;
+  color:#20252b;
 }
 header {
-  background: #111827;
-  color: white;
-  padding: 20px;
-  text-align: center;
+  background:#101820;
+  color:white;
+  padding:22px 12px;
+  text-align:center;
+  border-bottom:4px solid #f5c518;
 }
-main {
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 20px;
-}
+header h1 { color:#f5c518; margin:0; }
+main { max-width:950px; margin:25px auto; padding:15px; }
 .panel {
-  background: white;
-  padding: 22px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 8px #0001;
+  background:white;
+  padding:22px;
+  border-radius:9px;
+  margin-bottom:18px;
+  box-shadow:0 2px 9px #0001;
 }
-input, button {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 6px;
-  font-size: 16px;
+input,button {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:6px;
+  font-size:16px;
 }
-input {
-  border: 1px solid #ccc;
-}
+input { border:1px solid #ccc; }
 button {
-  background: #b91c1c;
-  color: white;
-  border: 0;
-  cursor: pointer;
+  background:#c8102e;
+  color:white;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
 }
-#dashboard {
-  display: none;
+button:disabled { opacity:.6; }
+#dashboard { display:none; }
+.message { padding:10px; margin-top:12px; overflow-wrap:anywhere; }
+.error { color:#b00020; background:#fff0f0; }
+.success { color:#176b36; background:#eaf8ee; }
+.article {
+  border:1px solid #ddd;
+  padding:15px;
+  border-radius:7px;
+  margin-top:12px;
 }
-.message {
-  margin-top: 12px;
-  color: #b91c1c;
-}
+.article h3 { color:#101820; }
+.small { font-size:13px; color:#666; }
 </style>
 </head>
+
 <body>
 
 <header>
   <h1>REAL FACT MEDIA</h1>
-  <p>Editorial Admin Dashboard</p>
+  <p>Editorial Administration Dashboard</p>
 </header>
 
 <main>
-  <section class="panel" id="login">
-    <h2>Admin Login</h2>
-    <input type="password" id="adminToken"
-      placeholder="Enter administrator password">
-    <button onclick="loginAdmin()">Login</button>
-    <p class="message" id="loginMessage"></p>
-  </section>
 
-  <section class="panel" id="dashboard">
-    <h2>Newsroom Dashboard</h2>
-    <p>Welcome, Administrator.</p>
-    <button onclick="loadPending()">Refresh Pending Articles</button>
-    <div id="articles"></div>
-    <button onclick="logoutAdmin()">Logout</button>
-  </section>
+<section class="panel" id="login">
+  <h2>Administrator Login</h2>
+
+  <p>Enter your configured newsroom administrator token.</p>
+
+  <input
+    type="password"
+    id="adminToken"
+    placeholder="Administrator token"
+    autocomplete="current-password"
+  >
+
+  <button id="loginButton" onclick="loginAdmin()">LOGIN</button>
+
+  <div id="loginMessage" class="message"></div>
+</section>
+
+<section class="panel" id="dashboard">
+  <h2>Newsroom Dashboard</h2>
+  <p>Welcome, Administrator.</p>
+
+  <button onclick="loadPending()">REFRESH PENDING ARTICLES</button>
+
+  <div id="articles"></div>
+
+  <button onclick="logoutAdmin()">LOGOUT</button>
+</section>
+
 </main>
+
 <script>
-const API = "https://real-fact-media-api.realfactmedia.workers.dev";
+"use strict";
+
+const API =
+  "https://real-fact-media-api.realfactmedia.workers.dev";
 
 let adminToken = "";
 
 async function loginAdmin() {
-  const token = document.getElementById("adminToken").value.trim();
-  const message = document.getElementById("loginMessage");
+
+  const token =
+    document.getElementById("adminToken").value.trim();
+
+  const message =
+    document.getElementById("loginMessage");
+
+  const button =
+    document.getElementById("loginButton");
 
   if (!token) {
-    message.textContent = "Enter your administrator password.";
+    message.className = "message error";
+    message.textContent = "Please enter your administrator token.";
     return;
   }
 
-  message.textContent = "Checking login...";
+  button.disabled = true;
+  button.textContent = "CHECKING...";
+  message.className = "message";
+  message.textContent = "Connecting to publishing API...";
 
   try {
+
     const response = await fetch(API + "/admin/pending", {
+      method: "GET",
       headers: {
-        "Authorization": "Bearer " + token
-      }
+        "Authorization": "Bearer " + token,
+        "Accept": "application/json"
+      },
+      cache: "no-store"
     });
 
+    const responseText = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      data = responseText;
+    }
+
     if (!response.ok) {
-      message.textContent = "Login failed. Check your password.";
+
+      message.className = "message error";
+
+      message.textContent =
+        "Login unsuccessful. HTTP " +
+        response.status +
+        ". Server response: " +
+        (typeof data === "string"
+          ? data
+          : JSON.stringify(data));
+
       return;
     }
 
     adminToken = token;
+
     document.getElementById("login").style.display = "none";
+
     document.getElementById("dashboard").style.display = "block";
 
-    showArticles(await response.json());
+    showArticles(data);
 
   } catch (error) {
-    message.textContent = "Connection error. Please try again.";
+
+    message.className = "message error";
+
+    message.textContent =
+      "Connection error: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "LOGIN";
+
   }
 }
 
 async function loadPending() {
+
+  const area = document.getElementById("articles");
+
+  area.textContent = "Loading pending articles...";
+
   try {
+
     const response = await fetch(API + "/admin/pending", {
       headers: {
-        "Authorization": "Bearer " + adminToken
-      }
+        "Authorization": "Bearer " + adminToken,
+        "Accept": "application/json"
+      },
+      cache: "no-store"
     });
 
+    const text = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = text;
+    }
+
     if (!response.ok) {
-      alert("Could not load articles.");
+      area.textContent =
+        "Unable to load articles. HTTP " +
+        response.status + ": " +
+        (typeof data === "string" ? data : JSON.stringify(data));
       return;
     }
 
-    showArticles(await response.json());
+    showArticles(data);
 
   } catch (error) {
-    alert("Connection error.");
+
+    area.textContent = "Connection error: " + error.message;
+
   }
 }
 
-function showArticles(articles) {
+function showArticles(data) {
+
   const area = document.getElementById("articles");
+
   area.replaceChildren();
 
-  if (!Array.isArray(articles) || articles.length === 0) {
+  if (!Array.isArray(data)) {
+    area.textContent =
+      "Unexpected API response: " + JSON.stringify(data);
+    return;
+  }
+
+  if (data.length === 0) {
     area.textContent = "No pending articles yet.";
     return;
   }
 
-  articles.forEach(article => {
+  data.forEach(article => {
+
     const item = document.createElement("div");
-    item.className = "panel";
+    item.className = "article";
 
     const title = document.createElement("h3");
     title.textContent = article.title || "Untitled article";
 
     const category = document.createElement("p");
-    category.textContent = "Category: " + (article.category || "Unspecified");
+    category.textContent =
+      "Category: " + (article.category || "Unspecified");
 
-    item.append(title, category);
+    const status = document.createElement("p");
+    status.textContent =
+      "Status: " + (article.status || "Pending");
+
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent =
+      "Submitted: " + (article.created_at || "Date unavailable");
+
+    item.append(title, category, status, date);
+
     area.appendChild(item);
+
   });
+
 }
 
 function logoutAdmin() {
+
   adminToken = "";
+
   document.getElementById("adminToken").value = "";
+
   document.getElementById("dashboard").style.display = "none";
+
   document.getElementById("login").style.display = "block";
+
   document.getElementById("loginMessage").textContent = "";
+
 }
-    </script>
-    </body>
+</script>
+
+</body>
 </html>
