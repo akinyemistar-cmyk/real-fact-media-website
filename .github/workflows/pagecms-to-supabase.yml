@@ -1,0 +1,138 @@
+
+name: PageCMS to Real Fact Media Newsroom
+
+on:
+  push:
+    paths:
+      - "content/news/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit-articles:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send PageCMS articles to Newsroom
+        env:
+          PAGECMS_SYNC_TOKEN: ${{ secrets.PAGECMS_SYNC_TOKEN }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          EVENT_AFTER: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.request
+          import urllib.error
+          from pathlib import Path
+
+          token = os.environ.get("PAGECMS_SYNC_TOKEN", "")
+          endpoint = (
+              "https://real-fact-media-api.realfactmedia.workers.dev"
+              "/pagecms/submit"
+          )
+
+          if not token:
+              raise SystemExit("PAGECMS_SYNC_TOKEN secret is missing.")
+
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              files = sorted(Path("content/news").glob("*.json"))
+          else:
+              before = os.environ.get("EVENT_BEFORE", "")
+              after = os.environ.get("EVENT_AFTER", "")
+
+              if not before or set(before) == {"0"}:
+                  files = sorted(Path("content/news").glob("*.json"))
+              else:
+                  result = subprocess.run(
+                      [
+                          "git", "diff", "--name-only",
+                          before, after, "--", "content/news/"
+                      ],
+                      capture_output=True,
+                      text=True,
+                      check=True
+                  )
+                  files = [
+                      Path(name)
+                      for name in result.stdout.splitlines()
+                      if name.endswith(".json")
+                      and Path(name).is_file()
+                  ]
+
+          if not files:
+              print("No PageCMS article files to process.")
+              raise SystemExit(0)
+
+          print(f"Found {len(files)} article file(s).")
+
+          for path in files:
+              print(f"Processing: {path}")
+
+              try:
+                  with path.open("r", encoding="utf-8") as file:
+                      article = json.load(file)
+
+                  if article.get("published") is not True:
+                      print("Skipped: article is not marked published.")
+                      continue
+
+                  payload = {
+                      "title": article.get("title", ""),
+                      "date": article.get("date", ""),
+                      "category": article.get("category", ""),
+                      "summary": article.get("summary", ""),
+                      "image": article.get("image", ""),
+                      "body": article.get("body", ""),
+                      "published": article.get("published", False),
+                      "source_path": path.as_posix()
+                  }
+
+                  data = json.dumps(payload).encode("utf-8")
+
+                  request = urllib.request.Request(
+                      endpoint,
+                      data=data,
+                      headers={
+                          "Content-Type": "application/json",
+                          "Authorization": f"Bearer {token}"
+                      },
+                      method="POST"
+                  )
+
+                  with urllib.request.urlopen(
+                      request, timeout=30
+                  ) as response:
+                      result = json.loads(
+                          response.read().decode("utf-8")
+                      )
+                      print(json.dumps(result, ensure_ascii=False))
+
+              except urllib.error.HTTPError as error:
+                  details = error.read().decode("utf-8")
+                  raise RuntimeError(
+                      f"Submission failed for {path}: "
+                      f"HTTP {error.code}: {details}"
+                  )
+
+              except Exception as error:
+                  raise RuntimeError(
+                      f"Could not process {path}: {error}"
+                  )
+
+          print("PageCMS synchronization completed.")
+          PY
