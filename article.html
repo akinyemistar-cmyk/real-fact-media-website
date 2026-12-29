@@ -7,6 +7,9 @@
 
 <title>News Article | Real Fact Media</title>
 
+<meta name="description" content="Read the latest news, investigations and reports from Real Fact Media.">
+<meta name="theme-color" content="#101820">
+
 <style>
 * {
     box-sizing: border-box;
@@ -30,6 +33,11 @@ header {
 
 header h1 {
     color: #f5c518;
+    font-size: 27px;
+}
+
+header p {
+    font-size: 14px;
 }
 
 nav {
@@ -45,61 +53,87 @@ nav a {
 }
 
 .container {
-    max-width: 850px;
+    max-width: 900px;
     margin: 30px auto;
     padding: 20px;
+    min-height: 400px;
 }
 
 .article-box {
     background: white;
-    padding: 25px;
+    padding: 28px;
     border-radius: 7px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
 }
 
 .category {
     color: #c8102e;
     font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-bottom: 8px;
 }
 
 h2 {
-    font-size: 30px;
-    margin: 15px 0;
+    font-size: 31px;
+    margin: 12px 0;
     line-height: 1.3;
+    color: #101820;
 }
 
 .date {
     color: #777;
+    font-size: 14px;
     margin-bottom: 20px;
 }
 
 .featured-image {
     display: block;
     width: 100%;
+    max-height: 520px;
     height: auto;
     object-fit: contain;
+    background: #f1f1f1;
     border-radius: 7px;
-    margin: 20px 0;
+    margin: 22px auto;
 }
 
 .image-error {
     color: #c8102e;
     font-size: 14px;
     margin: 10px 0;
+    padding: 10px;
+    background: #fff3f3;
 }
 
 .summary {
     font-weight: bold;
-    margin-bottom: 20px;
+    font-size: 18px;
+    margin: 20px 0;
+    color: #333;
+    line-height: 1.7;
 }
 
 .story {
     font-size: 17px;
+    line-height: 1.9;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    color: #292929;
+}
+
+.story p {
+    margin-bottom: 18px;
 }
 
 .share {
-    margin-top: 30px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.share h3 {
+    margin-bottom: 12px;
 }
 
 .share a {
@@ -108,8 +142,25 @@ h2 {
     color: white;
     padding: 10px 15px;
     text-decoration: none;
-    margin: 5px;
+    margin: 5px 5px 5px 0;
     border-radius: 4px;
+    font-size: 14px;
+}
+
+.share a:hover {
+    background: #101820;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px 10px;
+    color: #555;
+}
+
+.error-message {
+    text-align: center;
+    padding: 35px 10px;
+    color: #c8102e;
 }
 
 footer {
@@ -118,6 +169,11 @@ footer {
     text-align: center;
     padding: 25px;
     margin-top: 40px;
+}
+
+footer h3 {
+    color: #f5c518;
+    margin-bottom: 8px;
 }
 
 @media (max-width: 600px) {
@@ -134,8 +190,17 @@ footer {
         font-size: 24px;
     }
 
+    .featured-image {
+        max-height: 350px;
+    }
+
+    .summary {
+        font-size: 16px;
+    }
+
     .story {
         font-size: 16px;
+        line-height: 1.8;
     }
 }
 </style>
@@ -152,11 +217,17 @@ footer {
     <a href="index.html">← Back to Homepage</a>
 </nav>
 
-<div class="container">
-    <div class="article-box" id="article">
-        <p>Loading news article...</p>
-    </div>
-</div>
+<main class="container">
+
+    <article class="article-box" id="article">
+
+        <div class="loading">
+            Loading news article...
+        </div>
+
+    </article>
+
+</main>
 
 <footer>
     <h3>REAL FACT MEDIA</h3>
@@ -172,60 +243,164 @@ const filename = params.get("file");
 const GITHUB_RAW =
 "https://raw.githubusercontent.com/akinyemistar-cmyk/real-fact-media-website/main/";
 
+const SITE_ORIGIN = window.location.origin;
+
+
+// Convert values safely into readable text.
 function cleanText(value) {
+
     if (typeof value === "string") {
         return value.replace(/<[^>]*>/g, " ").trim();
     }
 
     if (Array.isArray(value)) {
-        return value.map(cleanText).join("\n");
+        return value.map(cleanText).filter(Boolean).join("\n\n");
     }
 
     if (value && typeof value === "object") {
-        return Object.values(value).map(cleanText).join("\n");
+        return Object.values(value)
+            .map(cleanText)
+            .filter(Boolean)
+            .join("\n\n");
     }
 
     return "";
 }
 
-function getImagePath(value) {
-    const image = cleanText(value).trim();
 
-    if (!image) return "";
+// Encode file paths without breaking folder separators.
+function encodePath(path) {
 
-    // Keep externally hosted images unchanged.
-    if (/^https?:\/\//i.test(image)) {
-        return image;
-    }
-
-    // Handle protocol-relative image addresses.
-    if (image.startsWith("//")) {
-        return window.location.protocol + image;
-    }
-
-    // Normalize local upload paths.
-    const path = image.replace(/^\.?\//, "").replace(/^\/+/, "");
-
-    // Load uploaded pictures directly from GitHub.
-    if (path.startsWith("uploads/")) {
-        const safePath = path
-            .split("/")
-            .map(part => encodeURIComponent(part))
-            .join("/");
-
-        return GITHUB_RAW + safePath;
-    }
-
-    // Handle other website-relative image paths.
-    return new URL(path, window.location.origin + "/").href;
+    return path.split("/")
+        .map(part => encodeURIComponent(part))
+        .join("/");
 }
 
+
+// Prepare image URLs.
+function getImageCandidates(value) {
+
+    const image = String(value || "").trim();
+
+    if (!image) return [];
+
+    // External image URL.
+    if (/^https?:\/\//i.test(image)) {
+        return [image];
+    }
+
+    // Protocol-relative URL.
+    if (image.startsWith("//")) {
+        return [window.location.protocol + image];
+    }
+
+    const path = image.replace(/^\/+/, "").replace(/^\.?\//, "");
+
+    const candidates = [];
+
+    // First try the live website's uploads folder.
+    candidates.push(
+        SITE_ORIGIN + "/" + encodePath(path)
+    );
+
+    // Then try the original GitHub repository.
+    candidates.push(
+        GITHUB_RAW + encodePath(path)
+    );
+
+    return [...new Set(candidates)];
+}
+
+
+// Load the article image with automatic fallback.
+function loadArticleImage(value, title, box) {
+
+    const candidates = getImageCandidates(value);
+
+    if (!candidates.length) return;
+
+    const img = document.createElement("img");
+
+    img.className = "featured-image";
+    img.alt = cleanText(title) || "Real Fact Media news image";
+    img.loading = "eager";
+    img.decoding = "async";
+
+    let currentIndex = 0;
+
+    img.onerror = function() {
+
+        currentIndex++;
+
+        if (currentIndex < candidates.length) {
+
+            img.src = candidates[currentIndex];
+
+        } else {
+
+            img.remove();
+
+            const errorMessage = document.createElement("p");
+
+            errorMessage.className = "image-error";
+
+            errorMessage.textContent =
+                "This image is currently unavailable.";
+
+            box.insertBefore(errorMessage, summaryPosition);
+        }
+    };
+
+    // Position image after headline and date.
+    const summaryPosition = box.querySelector(".summary") ||
+                            box.querySelector(".story") ||
+                            box.querySelector(".share");
+
+    img.src = candidates[currentIndex];
+
+    box.insertBefore(img, summaryPosition);
+}
+
+
+// Create metadata for social sharing.
+function updateMeta(name, content, property = false) {
+
+    const attribute = property ? "property" : "name";
+
+    let meta = document.querySelector(
+        `meta[${attribute}="${name}"]`
+    );
+
+    if (!meta) {
+
+        meta = document.createElement("meta");
+        meta.setAttribute(attribute, name);
+
+        document.head.appendChild(meta);
+    }
+
+    meta.setAttribute("content", content);
+}
+
+
+// Display article.
 async function loadArticle() {
 
     const box = document.getElementById("article");
 
     if (!filename) {
-        box.textContent = "No article was selected.";
+
+        box.innerHTML = "";
+
+        const error = document.createElement("p");
+
+        error.className = "error-message";
+
+        error.textContent =
+            "No article was selected. Please return to the homepage.";
+
+        box.appendChild(error);
+
         return;
     }
 
@@ -236,131 +411,241 @@ async function loadArticle() {
             "content/news/" +
             encodeURIComponent(filename);
 
-        const response = await fetch(articleUrl);
+        const response = await fetch(articleUrl, {
+            cache: "no-cache"
+        });
 
         if (!response.ok) {
-            throw new Error("Article file not found");
+            throw new Error("Article file not found: " + response.status);
         }
 
         const article = await response.json();
 
+        if (!article || typeof article !== "object") {
+            throw new Error("Invalid article data.");
+        }
+
         box.innerHTML = "";
 
+        // CATEGORY
         const category = document.createElement("p");
+
         category.className = "category";
-        category.textContent = cleanText(article.category);
 
+        category.textContent =
+            cleanText(article.category) || "News";
+
+        // HEADLINE
         const title = document.createElement("h2");
-        title.textContent = cleanText(article.title);
 
+        title.textContent =
+            cleanText(article.title) || "News Article";
+
+        // DATE
         const date = document.createElement("p");
+
         date.className = "date";
-        date.textContent = cleanText(article.date);
+
+        date.textContent =
+            cleanText(article.date || article.published_at);
 
         box.append(category, title, date);
 
-        // FEATURED IMAGE
-        if (article.image) {
+        // SUMMARY
+        let summary = null;
 
-            const img = document.createElement("img");
-            img.className = "featured-image";
-            img.alt = cleanText(article.title);
-            img.loading = "eager";
+        if (article.summary) {
 
-            const originalPath = cleanText(article.image).trim();
-            const imageUrl = getImagePath(originalPath);
+            summary = document.createElement("p");
 
-            img.onerror = function() {
+            summary.className = "summary";
 
-                // Try the Cloudflare uploads folder as a fallback.
-                if (
-                    !this.dataset.fallbackTried &&
-                    !/^https?:\/\//i.test(originalPath)
-                ) {
-                    this.dataset.fallbackTried = "true";
-
-                    const path = originalPath
-                        .replace(/^\.?\//, "")
-                        .replace(/^\/+/, "");
-
-                    this.src = new URL(
-                        path,
-                        window.location.origin + "/"
-                    ).href;
-
-                    return;
-                }
-
-                this.style.display = "none";
-
-                const errorMessage = document.createElement("p");
-                errorMessage.className = "image-error";
-                errorMessage.textContent =
-                    "Image unavailable. Please check the uploaded image file.";
-
-                this.insertAdjacentElement("afterend", errorMessage);
-            };
-
-            img.src = imageUrl;
-            box.appendChild(img);
+            summary.textContent = cleanText(article.summary);
         }
 
-        // ARTICLE SUMMARY
-        if (article.summary) {
-            const summary = document.createElement("p");
-            summary.className = "summary";
-            summary.textContent = cleanText(article.summary);
+        if (summary) {
             box.appendChild(summary);
         }
 
-        // FULL ARTICLE
+        // FULL STORY
         const story = document.createElement("div");
+
         story.className = "story";
-        story.textContent = cleanText(
-            article.body || article.content || article.story
-        );
+
+        const storyContent =
+            article.body ||
+            article.content ||
+            article.story ||
+            article.description;
+
+        story.textContent = cleanText(storyContent);
+
+        if (!story.textContent) {
+            story.textContent = "Article content is currently unavailable.";
+        }
 
         box.appendChild(story);
 
+        // IMAGE
+        const imageValue =
+            article.image ||
+            article.image_url ||
+            article.featured_image;
+
+        if (imageValue) {
+
+            // Insert image after the date and before summary.
+            const image = document.createElement("img");
+
+            image.className = "featured-image";
+
+            image.alt = cleanText(article.title);
+
+            image.loading = "eager";
+
+            image.decoding = "async";
+
+            const candidates = getImageCandidates(imageValue);
+
+            let imageIndex = 0;
+
+            image.onerror = function() {
+
+                imageIndex++;
+
+                if (imageIndex < candidates.length) {
+
+                    image.src = candidates[imageIndex];
+
+                } else {
+
+                    image.remove();
+
+                    const message = document.createElement("p");
+
+                    message.className = "image-error";
+
+                    message.textContent =
+                        "Image unavailable. Please check the uploaded image.";
+
+                    const firstContent = box.querySelector(".summary") ||
+                                         box.querySelector(".story");
+
+                    box.insertBefore(message, firstContent);
+                }
+            };
+
+            box.insertBefore(image, summary || story);
+
+            if (candidates.length) {
+                image.src = candidates[imageIndex];
+            }
+        }
+
         // SOCIAL SHARING
         const share = document.createElement("div");
+
         share.className = "share";
 
         const heading = document.createElement("h3");
+
         heading.textContent = "Share this story";
 
+        // WhatsApp
         const whatsapp = document.createElement("a");
+
         whatsapp.textContent = "Share on WhatsApp";
+
         whatsapp.href =
             "https://wa.me/?text=" +
             encodeURIComponent(
                 cleanText(article.title) + " " +
                 window.location.href
             );
+
         whatsapp.target = "_blank";
+
         whatsapp.rel = "noopener noreferrer";
 
+        // Facebook
         const facebook = document.createElement("a");
+
         facebook.textContent = "Share on Facebook";
+
         facebook.href =
             "https://www.facebook.com/sharer/sharer.php?u=" +
             encodeURIComponent(window.location.href);
+
         facebook.target = "_blank";
+
         facebook.rel = "noopener noreferrer";
 
         share.append(heading, whatsapp, facebook);
+
         box.appendChild(share);
 
+        // Browser title
         document.title =
             cleanText(article.title) + " | Real Fact Media";
+
+        // Search engine and social metadata
+        updateMeta(
+            "description",
+            cleanText(article.summary || article.title)
+        );
+
+        updateMeta(
+            "og:title",
+            cleanText(article.title),
+            true
+        );
+
+        updateMeta(
+            "og:description",
+            cleanText(article.summary || article.title),
+            true
+        );
+
+        updateMeta(
+            "og:type",
+            "article",
+            true
+        );
+
+        updateMeta(
+            "og:url",
+            window.location.href,
+            true
+        );
+
+        if (imageValue) {
+
+            const imageCandidates = getImageCandidates(imageValue);
+
+            if (imageCandidates.length) {
+
+                updateMeta(
+                    "og:image",
+                    imageCandidates[0],
+                    true
+                );
+            }
+        }
 
     } catch (error) {
 
         console.error("Article loading error:", error);
 
-        box.textContent =
-            "Sorry, this article could not be loaded. Please check the article file and try again.";
+        box.innerHTML = "";
 
+        const message = document.createElement("div");
+
+        message.className = "error-message";
+
+        message.textContent =
+            "Sorry, this article could not be loaded. Please try again later.";
+
+        box.appendChild(message);
     }
 }
 
