@@ -1,297 +1,303 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
 <title>Real Fact Media | Admin Dashboard</title>
-
 <style>
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f1f3f6;
-  color:#20252b;
-}
-header {
-  background:#101820;
-  color:white;
-  padding:22px 12px;
-  text-align:center;
-  border-bottom:4px solid #f5c518;
-}
-header h1 { color:#f5c518; margin:0; }
-main { max-width:950px; margin:25px auto; padding:15px; }
-.panel {
-  background:white;
-  padding:22px;
-  border-radius:9px;
-  margin-bottom:18px;
-  box-shadow:0 2px 9px #0001;
-}
-input,button {
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  border-radius:6px;
-  font-size:16px;
-}
-input { border:1px solid #ccc; }
-button {
-  background:#c8102e;
-  color:white;
-  border:0;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:disabled { opacity:.6; }
-#dashboard { display:none; }
-.message { padding:10px; margin-top:12px; overflow-wrap:anywhere; }
-.error { color:#b00020; background:#fff0f0; }
-.success { color:#176b36; background:#eaf8ee; }
-.article {
-  border:1px solid #ddd;
-  padding:15px;
-  border-radius:7px;
-  margin-top:12px;
-}
-.article h3 { color:#101820; }
-.small { font-size:13px; color:#666; }
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f3f6;color:#20252b}header{background:#101820;color:#fff;padding:22px 12px;text-align:center;border-bottom:4px solid #f5c518}header h1{color:#f5c518;margin:0}header p{margin:8px 0 0}main{max-width:950px;margin:25px auto;padding:15px}.panel{background:#fff;padding:22px;border-radius:9px;margin-bottom:18px;box-shadow:0 2px 9px #0001}input,textarea,button{width:100%;padding:14px;margin-top:12px;border-radius:6px;font-size:16px}input,textarea{border:1px solid #ccc}button{background:#c8102e;color:#fff;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{background:#101820}.approve{background:#176b36}.reject{background:#a30d25}.logout{background:#555}#dashboard{display:none}.message{padding:10px;margin-top:12px;overflow-wrap:anywhere;border-radius:5px}.error{color:#b00020;background:#fff0f0}.success{color:#176b36;background:#eaf8ee}.info{color:#234;background:#eef3f8}.article{border:1px solid #ddd;padding:15px;border-radius:7px;margin-top:12px}.article h3{color:#101820;margin:5px 0 10px}.small{font-size:13px;color:#666}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions button{margin-top:10px}.muted{color:#666;font-size:14px;line-height:1.5}.hidden{display:none!important}@media(max-width:520px){main{margin:12px auto;padding:10px}.panel{padding:16px}.actions{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>REAL FACT MEDIA</h1>
-  <p>Editorial Administration Dashboard</p>
-</header>
-
+<header><h1>REAL FACT MEDIA</h1><p>Editorial Administration Dashboard</p></header>
 <main>
-
-<section class="panel" id="login">
+<section class="panel" id="loginPanel">
   <h2>Administrator Login</h2>
-
-  <p>Enter your configured newsroom administrator token.</p>
-
-  <input
-    type="password"
-    id="adminToken"
-    placeholder="Administrator token"
-    autocomplete="current-password"
-  >
-
-  <button id="loginButton" onclick="loginAdmin()">LOGIN</button>
-
-  <div id="loginMessage" class="message"></div>
+  <p class="muted">Sign in with the same Real Fact Media administrator email and password used in the mobile app.</p>
+  <form id="loginForm">
+    <input type="email" id="adminEmail" placeholder="Administrator email" autocomplete="username" required>
+    <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit" id="loginButton">ADMINISTRATOR LOGIN</button>
+  </form>
+  <div id="loginMessage" class="message info" role="status">Sign in with your administrator account.</div>
 </section>
-
 <section class="panel" id="dashboard">
   <h2>Newsroom Dashboard</h2>
-  <p>Welcome, Administrator.</p>
-
-  <button onclick="loadPending()">REFRESH PENDING ARTICLES</button>
-
-  <div id="articles"></div>
-
-  <button onclick="logoutAdmin()">LOGOUT</button>
+  <p id="dashboardMessage" class="message success">Administrator login successful.</p>
+  <button class="secondary" id="refreshButton" type="button">REFRESH SUBMISSIONS</button>
+  <div id="articles" aria-live="polite"></div>
+  <button class="logout" id="logoutButton" type="button">LOG OUT</button>
 </section>
-
 </main>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-<script>
-"use strict";
+const SUPABASE_URL = "https://aulnyphtmdoapeijdoyi.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_rNeb30kdZC0eUpsMnvRUjA_ZFcbBlw1";
+const API = "https://real-fact-media-api.realfactmedia.workers.dev";
 
-const API =
-  "https://real-fact-media-api.realfactmedia.workers.dev";
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    storage: window.localStorage,
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: false
+  }
+});
 
-let adminToken = "";
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("adminEmail");
+const passwordInput = document.getElementById("adminPassword");
+const loginButton = document.getElementById("loginButton");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+const articlesArea = document.getElementById("articles");
+const refreshButton = document.getElementById("refreshButton");
+const logoutButton = document.getElementById("logoutButton");
 
-async function loginAdmin() {
+function showMessage(element, message, type = "info") {
+  element.className = "message " + type;
+  element.textContent = message;
+}
 
-  const token =
-    document.getElementById("adminToken").value.trim();
+function setBusy(button, busy, normalText, busyText) {
+  button.disabled = busy;
+  button.textContent = busy ? busyText : normalText;
+}
 
-  const message =
-    document.getElementById("loginMessage");
+async function getAccessToken() {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data?.session?.access_token) {
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+  return data.session.access_token;
+}
 
-  const button =
-    document.getElementById("loginButton");
+// This is the same authentication hand-off used by the mobile app:
+// Supabase signs in, then the Worker validates the Supabase access token
+// and confirms the account is authorised to administer the newsroom.
+async function adminRequest(path, options = {}) {
+  const token = await getAccessToken();
+  const response = await fetch(API + path, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token,
+      "Accept": "application/json",
+      ...(options.headers || {})
+    },
+    cache: "no-store"
+  });
+  const raw = await response.text();
+  let result;
+  try { result = raw ? JSON.parse(raw) : {}; }
+  catch { result = { error: raw || "The server returned an unreadable response." }; }
+  if (!response.ok) {
+    throw new Error(result?.error || "Request failed (" + response.status + ").");
+  }
+  return result;
+}
 
-  if (!token) {
-    message.className = "message error";
-    message.textContent = "Please enter your administrator token.";
+function pendingArray(result) {
+  if (Array.isArray(result)) return result;
+  if (Array.isArray(result?.articles)) return result.articles;
+  if (Array.isArray(result?.pending)) return result.pending;
+  return null;
+}
+
+function makeText(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value == null || value === "" ? "Not available" : String(value);
+  if (className) node.className = className;
+  return node;
+}
+
+function renderArticles(items) {
+  articlesArea.replaceChildren();
+  if (!items.length) {
+    articlesArea.appendChild(makeText("p", "There are no journalist submissions awaiting approval.", "muted"));
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "CHECKING...";
-  message.className = "message";
-  message.textContent = "Connecting to publishing API...";
+  items.forEach(article => {
+    const item = document.createElement("article");
+    item.className = "article";
+    const title = makeText("h3", article.title || "Untitled submission");
+    const category = makeText("p", "Category: " + (article.category || "Unspecified"));
+    const status = makeText("p", "Status: " + (article.status || "Pending"));
+    const author = makeText("p", "Author: " + (article.author_name || article.author || "Not supplied"));
+    const submitted = makeText("p", "Submitted: " + (article.submitted_at || article.created_at || "Date unavailable"), "small");
+    item.append(title, category, status, author, submitted);
 
-  try {
-
-    const response = await fetch(API + "/admin/pending", {
-      method: "GET",
-      headers: {
-        "Authorization": "Bearer " + token,
-        "Accept": "application/json"
-      },
-      cache: "no-store"
-    });
-
-    const responseText = await response.text();
-
-    let data;
-
-    try {
-      data = JSON.parse(responseText);
-    } catch {
-      data = responseText;
+    if (article.summary || article.content || article.body) {
+      const summary = makeText("p", article.summary || article.content || article.body);
+      item.appendChild(summary);
     }
 
-    if (!response.ok) {
+    const notes = document.createElement("textarea");
+    notes.rows = 3;
+    notes.placeholder = "Optional review notes";
+    notes.setAttribute("aria-label", "Review notes for " + (article.title || "article"));
+    item.appendChild(notes);
 
-      message.className = "message error";
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const approve = document.createElement("button");
+    approve.type = "button";
+    approve.className = "approve";
+    approve.textContent = "APPROVE & PUBLISH";
+    const reject = document.createElement("button");
+    reject.type = "button";
+    reject.className = "reject";
+    reject.textContent = "REJECT";
 
-      message.textContent =
-        "Login unsuccessful. HTTP " +
-        response.status +
-        ". Server response: " +
-        (typeof data === "string"
-          ? data
-          : JSON.stringify(data));
-
-      return;
+    const id = article.id;
+    if (!id) {
+      approve.disabled = true;
+      reject.disabled = true;
+      showMessage(dashboardMessage, "A submission was missing its article ID; its review controls are disabled.", "error");
+    } else {
+      approve.addEventListener("click", () => reviewArticle(article, "approve", notes.value, approve, reject));
+      reject.addEventListener("click", () => reviewArticle(article, "reject", notes.value, approve, reject));
     }
-
-    adminToken = token;
-
-    document.getElementById("login").style.display = "none";
-
-    document.getElementById("dashboard").style.display = "block";
-
-    showArticles(data);
-
-  } catch (error) {
-
-    message.className = "message error";
-
-    message.textContent =
-      "Connection error: " + error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "LOGIN";
-
-  }
+    actions.append(approve, reject);
+    item.appendChild(actions);
+    articlesArea.appendChild(item);
+  });
 }
 
 async function loadPending() {
-
-  const area = document.getElementById("articles");
-
-  area.textContent = "Loading pending articles...";
-
+  setBusy(refreshButton, true, "REFRESH SUBMISSIONS", "LOADING SUBMISSIONS...");
+  articlesArea.textContent = "Loading pending articles...";
   try {
-
-    const response = await fetch(API + "/admin/pending", {
-      headers: {
-        "Authorization": "Bearer " + adminToken,
-        "Accept": "application/json"
-      },
-      cache: "no-store"
-    });
-
-    const text = await response.text();
-
-    let data;
-
-    try {
-      data = JSON.parse(text);
-    } catch {
-      data = text;
-    }
-
-    if (!response.ok) {
-      area.textContent =
-        "Unable to load articles. HTTP " +
-        response.status + ": " +
-        (typeof data === "string" ? data : JSON.stringify(data));
-      return;
-    }
-
-    showArticles(data);
-
+    const result = await adminRequest("/admin/pending");
+    const items = pendingArray(result);
+    if (!items) throw new Error("Unexpected pending articles response from the publishing API.");
+    renderArticles(items);
+    showMessage(dashboardMessage, items.length
+      ? items.length + " article(s) awaiting review."
+      : "Administrator login successful. No pending articles.", "success");
   } catch (error) {
-
-    area.textContent = "Connection error: " + error.message;
-
+    articlesArea.textContent = "Unable to load pending articles.";
+    showMessage(dashboardMessage, error.message, "error");
+    if (/session has expired|invalid.*token|unauthori[sz]ed|forbidden|admin/i.test(error.message)) {
+      // Keep the user on the dashboard for a visible error; they can log out and sign in again.
+    }
+  } finally {
+    setBusy(refreshButton, false, "REFRESH SUBMISSIONS", "LOADING SUBMISSIONS...");
   }
 }
 
-function showArticles(data) {
+async function reviewArticle(article, action, reviewNotes, approveButton, rejectButton) {
+  const approved = action === "approve";
+  const prompt = approved
+    ? "Approve this article and publish it on Real Fact Media?"
+    : "Reject this journalist submission?";
+  if (!window.confirm(prompt)) return;
 
-  const area = document.getElementById("articles");
+  approveButton.disabled = true;
+  rejectButton.disabled = true;
+  approveButton.textContent = approved ? "PROCESSING..." : "PLEASE WAIT...";
+  rejectButton.textContent = approved ? "PLEASE WAIT..." : "PROCESSING...";
+  try {
+    await adminRequest(
+      "/admin/articles/" + encodeURIComponent(article.id) + "/" + action,
+      {
+        method: "POST",
+        body: JSON.stringify({ review_notes: reviewNotes.trim() || null })
+      }
+    );
+    showMessage(dashboardMessage,
+      approved ? "Article approved and published." : "Article rejected.", "success");
+    await loadPending();
+  } catch (error) {
+    showMessage(dashboardMessage, "Review failed: " + error.message, "error");
+    approveButton.disabled = false;
+    rejectButton.disabled = false;
+    approveButton.textContent = "APPROVE & PUBLISH";
+    rejectButton.textContent = "REJECT";
+  }
+}
 
-  area.replaceChildren();
+function showDashboard() {
+  loginPanel.style.display = "none";
+  dashboard.style.display = "block";
+}
 
-  if (!Array.isArray(data)) {
-    area.textContent =
-      "Unexpected API response: " + JSON.stringify(data);
+function showLogin() {
+  dashboard.style.display = "none";
+  loginPanel.style.display = "block";
+}
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  if (!email || !password) {
+    showMessage(loginMessage, "Enter your administrator email and password.", "error");
     return;
   }
 
-  if (data.length === 0) {
-    area.textContent = "No pending articles yet.";
-    return;
+  setBusy(loginButton, true, "ADMINISTRATOR LOGIN", "SIGNING IN...");
+  showMessage(loginMessage, "Signing in to the Real Fact Media newsroom...", "info");
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!data?.session?.access_token) throw new Error("Supabase did not return a login session.");
+
+    // The Worker performs the same admin authorisation check as it does for the app.
+    const result = await adminRequest("/admin/pending");
+    const items = pendingArray(result);
+    if (!items) throw new Error("Login succeeded, but the publishing API returned an unexpected submissions response.");
+
+    passwordInput.value = "";
+    showDashboard();
+    renderArticles(items);
+    showMessage(dashboardMessage, items.length
+      ? items.length + " article(s) awaiting review."
+      : "Administrator login successful. No pending articles.", "success");
+  } catch (error) {
+    await supabase.auth.signOut();
+    showMessage(loginMessage, "Login unsuccessful: " + error.message, "error");
+  } finally {
+    setBusy(loginButton, false, "ADMINISTRATOR LOGIN", "SIGNING IN...");
   }
+});
 
-  data.forEach(article => {
+refreshButton.addEventListener("click", loadPending);
 
-    const item = document.createElement("div");
-    item.className = "article";
+logoutButton.addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  emailInput.value = "";
+  passwordInput.value = "";
+  articlesArea.replaceChildren();
+  showLogin();
+  showMessage(loginMessage, "You have signed out.", "info");
+});
 
-    const title = document.createElement("h3");
-    title.textContent = article.title || "Untitled article";
-
-    const category = document.createElement("p");
-    category.textContent =
-      "Category: " + (article.category || "Unspecified");
-
-    const status = document.createElement("p");
-    status.textContent =
-      "Status: " + (article.status || "Pending");
-
-    const date = document.createElement("p");
-    date.className = "small";
-    date.textContent =
-      "Submitted: " + (article.created_at || "Date unavailable");
-
-    item.append(title, category, status, date);
-
-    area.appendChild(item);
-
-  });
-
-}
-
-function logoutAdmin() {
-
-  adminToken = "";
-
-  document.getElementById("adminToken").value = "";
-
-  document.getElementById("dashboard").style.display = "none";
-
-  document.getElementById("login").style.display = "block";
-
-  document.getElementById("loginMessage").textContent = "";
-
-}
+// Restore an existing browser session just as the mobile app restores its session.
+(async function restoreSession() {
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    if (!data?.session?.access_token) return;
+    const result = await adminRequest("/admin/pending");
+    const items = pendingArray(result);
+    if (!items) throw new Error("Unexpected pending articles response.");
+    showDashboard();
+    renderArticles(items);
+    showMessage(dashboardMessage, items.length
+      ? items.length + " article(s) awaiting review."
+      : "Administrator session restored. No pending articles.", "success");
+  } catch (error) {
+    await supabase.auth.signOut();
+    showLogin();
+    showMessage(loginMessage, "Please sign in again. " + error.message, "info");
+  }
+})();
 </script>
-
 </body>
 </html>
